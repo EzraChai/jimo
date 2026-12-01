@@ -1,0 +1,53 @@
+name: refresh
+
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Days of price history to ingest"
+        required: false
+        default: "3"
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - run: python -m pip install polars
+
+      - name: Download and transform PriceCatcher window
+        run: python ingest/ingest.py --days ${{ github.event.inputs.days || '3' }}
+
+      - name: Geocode new premises (Nominatim, 4 req/min for recurring jobs)
+        run: python ingest/geocode.py run --interval 15
+
+      - name: Finalize coordinates and districts
+        run: python ingest/geocode.py finalize
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Import SQL into remote D1
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          for f in ingest/out/*.sql; do
+            echo "importing $f"
+            bunx wrangler d1 execute DB --remote --file "$f" -y
+          done
+
+      - name: Commit updated geocode cache
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ingest/cache
+          git diff --cached --quiet || git commit -m "update geocode cache [skip ci]"
+          git push

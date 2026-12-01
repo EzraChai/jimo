@@ -11,11 +11,13 @@ For all limits and quotas, retrieve from the product's `/platform/limits/` page.
 
 ## Commands
 
+Use **bun** (bunx / bun) instead of npx / npm where possible.
+
 | Command | Purpose |
 |---------|---------|
-| `npx wrangler dev` | Local development |
-| `npx wrangler deploy` | Deploy to Cloudflare |
-| `npx wrangler types` | Generate TypeScript types |
+| `bunx wrangler dev` | Local development |
+| `bunx wrangler deploy` | Deploy to Cloudflare |
+| `bunx wrangler types` | Generate TypeScript types |
 
 Run `wrangler types` after changing bindings in wrangler.jsonc.
 

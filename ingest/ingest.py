@@ -1,0 +1,206 @@
+import argparse
+import csv
+import datetime as dt
+import os
+import shutil
+import urllib.error
+import urllib.request
+
+import polars as pl
+
+BASE_URL = "https://storage.data.gov.my/pricecatcher"
+USER_AGENT = "manamurah-ingest/0.1"
+PRICE_STATEMENT_ROWS = 1000
+PRICE_ROWS_PER_FILE = 100_000
+LOOKUP_STATEMENT_ROWS = 200
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_DATA = os.path.join(HERE, "data")
+DEFAULT_OUT = os.path.join(HERE, "out")
+
+
+def download(url: str, dest: str) -> str | None:
+    if os.path.exists(dest):
+        return dest
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as resp, open(dest + ".part", "wb") as f:
+            while True:
+                chunk = resp.read(1 << 20)
+                if not chunk:
+                    break
+                f.write(chunk)
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+    os.rename(dest + ".part", dest)
+    return dest
+
+
+def month_range(start: dt.date, end: dt.date) -> list[str]:
+    months = []
+    y, m = start.year, start.month
+    while (y, m) <= (end.year, end.month):
+        months.append(f"{y:04d}-{m:02d}")
+        m += 1
+        if m == 13:
+            m, y = 1, y + 1
+    return months
+
+
+def sql_str(value: str | None) -> str:
+    if value is None:
+        return "NULL"
+    return "'" + value.replace("'", "''") + "'"
+
+
+def sql_num(value: float | None) -> str:
+    if value is None:
+        return "NULL"
+    return str(value)
+
+
+def write_statements(
+	path: str, header: str, rows: list[str], per_statement: int, suffix: str = ""
+) -> None:
+	with open(path, "w") as f:
+		for i in range(0, len(rows), per_statement):
+			chunk = rows[i : i + per_statement]
+			f.write(header + "\nVALUES\n" + ",\n".join(chunk) + suffix + ";\n")
+
+
+def load_prices(datadir: str, window_start: str) -> pl.DataFrame:
+    frames = []
+    for name in sorted(os.listdir(datadir)):
+        if not name.startswith("pricecatcher_") or not name.endswith(".parquet"):
+            continue
+        df = pl.read_parquet(os.path.join(datadir, name))
+        frames.append(df)
+        print(f"loaded {name}: {df.height} rows")
+    if not frames:
+        raise SystemExit("no price files downloaded")
+    df = pl.concat(frames, how="vertical")
+    if df.schema["date"] == pl.Date:
+        df = df.with_columns(pl.col("date").dt.strftime("%Y-%m-%d"))
+    else:
+        df = df.with_columns(pl.col("date").cast(pl.Utf8))
+    df = (
+        df.with_columns(
+            pl.col("premise_code").cast(pl.Utf8),
+            pl.col("item_code").cast(pl.Utf8),
+            pl.col("price").cast(pl.Float64),
+        )
+        .filter(pl.col("date") >= window_start)
+        .sort(["date", "premise_code", "item_code"])
+        .unique(subset=["date", "premise_code", "item_code"], keep="last")
+    )
+    return df
+
+
+def read_csv(path: str) -> list[dict[str, str]]:
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Download PriceCatcher data and emit D1 SQL")
+    parser.add_argument("--days", type=int, default=90)
+    parser.add_argument(
+        "--keep-days",
+        type=int,
+        default=0,
+        help="prune prices older than this many days (default: no pruning)",
+    )
+    parser.add_argument("--datadir", default=DEFAULT_DATA)
+    parser.add_argument("--outdir", default=DEFAULT_OUT)
+    args = parser.parse_args()
+
+    os.makedirs(args.datadir, exist_ok=True)
+    outdir = os.path.abspath(args.outdir)
+    if os.path.exists(outdir):
+        shutil.rmtree(outdir)
+    os.makedirs(outdir, exist_ok=True)
+
+    today = dt.date.today()
+    window_start = today - dt.timedelta(days=args.days)
+    window_start_str = window_start.isoformat()
+    print(f"window: {window_start_str} .. {today.isoformat()} ({args.days} days)")
+
+    lookup_item = download(f"{BASE_URL}/lookup_item.csv", os.path.join(args.datadir, "lookup_item.csv"))
+    lookup_premise = download(
+        f"{BASE_URL}/lookup_premise.csv", os.path.join(args.datadir, "lookup_premise.csv")
+    )
+    if lookup_item is None or lookup_premise is None:
+        raise SystemExit("lookup files unavailable")
+
+    months = month_range(window_start, today)
+    for month in months:
+        dest = os.path.join(args.datadir, f"pricecatcher_{month}.parquet")
+        result = download(f"{BASE_URL}/pricecatcher_{month}.parquet", dest)
+        print(f"{month}: {'ok' if result else 'not published yet (skipped)'}")
+
+    shutil.copyfile(os.path.join(HERE, "schema.sql"), os.path.join(outdir, "000_schema.sql"))
+
+    items = read_csv(lookup_item)
+    item_rows = [
+        f"({sql_str(r['item_code'])}, {sql_str(r['item'])}, {sql_str(r['unit'])}, "
+        f"{sql_str(r['item_group'])}, {sql_str(r['item_category'])})"
+        for r in items
+    ]
+    write_statements(
+        os.path.join(outdir, "001_items.sql"),
+        "INSERT OR REPLACE INTO items (item_code, item, unit, item_group, item_category)",
+        item_rows,
+        LOOKUP_STATEMENT_ROWS,
+    )
+
+    premises = read_csv(lookup_premise)
+    premise_rows = [
+        f"({sql_str(r['premise_code'])}, {sql_str(r['premise'])}, {sql_str(r['address'])}, "
+        f"{sql_str(r['premise_type'])}, {sql_str(r['state'])}, {sql_str(r['district'])}, NULL, NULL, NULL)"
+        for r in premises
+    ]
+    write_statements(
+        os.path.join(outdir, "002_premises.sql"),
+        "INSERT INTO premises (premise_code, premise, address, premise_type, state, district, lat, lng, location_precision)",
+        premise_rows,
+        LOOKUP_STATEMENT_ROWS,
+        " ON CONFLICT(premise_code) DO UPDATE SET premise=excluded.premise, address=excluded.address, "
+        "premise_type=excluded.premise_type, state=excluded.state, district=excluded.district",
+    )
+
+    prices = load_prices(args.datadir, window_start_str)
+    price_rows = [
+        f"({sql_str(r['date'])}, {sql_str(r['premise_code'])}, {sql_str(r['item_code'])}, {sql_num(r['price'])})"
+        for r in prices.iter_rows(named=True)
+    ]
+    file_count = 0
+    with open(os.path.join(outdir, "003_prices_000.sql"), "w") as f:
+        f.write(f"DELETE FROM prices WHERE date >= '{window_start_str}';\n")
+        if args.keep_days > 0:
+            prune_before = (today - dt.timedelta(days=args.keep_days)).isoformat()
+            f.write(f"DELETE FROM prices WHERE date < '{prune_before}';\n")
+    for i in range(0, len(price_rows), PRICE_ROWS_PER_FILE):
+        file_count += 1
+        write_statements(
+            os.path.join(outdir, f"003_prices_{file_count:03d}.sql"),
+            "INSERT OR REPLACE INTO prices (date, premise_code, item_code, price)",
+            price_rows[i : i + PRICE_ROWS_PER_FILE],
+            PRICE_STATEMENT_ROWS,
+        )
+
+    distinct_dates = prices.select(pl.col("date").n_unique()).item()
+    active_premises = prices.select(pl.col("premise_code").n_unique()).item()
+    active_items = prices.select(pl.col("item_code").n_unique()).item()
+    print(
+        f"prices: {prices.height} rows | dates: {distinct_dates} "
+        f"({prices.height / max(distinct_dates, 1):.0f}/day) | premises active: {active_premises} | items active: {active_items}"
+    )
+    print(f"lookup: {len(items)} items, {len(premises)} premises")
+    print(f"date range in data: {prices['date'].min()} .. {prices['date'].max()}")
+    print(f"emitted {file_count} price files to {outdir}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,7 @@
+{
+	"mcpServers": {
+		"manamurah": {
+			"url": "http://localhost:8787/mcp"
+		}
+	}
+}
