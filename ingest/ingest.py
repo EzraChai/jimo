@@ -177,10 +177,26 @@ def main() -> None:
     ]
     file_count = 0
     with open(os.path.join(outdir, "003_prices_000.sql"), "w") as f:
-        f.write(f"DELETE FROM prices WHERE date >= '{window_start_str}';\n")
+        # D1 storage operations time out on single bulk deletes over millions of
+        # indexed rows; delete the window in day-sized statements instead.
+        for offset in range((today - window_start).days + 1):
+            day = (window_start + dt.timedelta(days=offset)).isoformat()
+            f.write(f"DELETE FROM prices WHERE date = '{day}';\n")
+        f.write(f"DELETE FROM prices WHERE date > '{today.isoformat()}';\n")
         if args.keep_days > 0:
-            prune_before = (today - dt.timedelta(days=args.keep_days)).isoformat()
-            f.write(f"DELETE FROM prices WHERE date < '{prune_before}';\n")
+            prune_before = today - dt.timedelta(days=args.keep_days)
+            month = dt.date(2022, 1, 1)
+            while month < prune_before:
+                next_month = dt.date(
+                    month.year + (month.month // 12), month.month % 12 + 1, 1
+                )
+                if next_month > prune_before:
+                    next_month = prune_before
+                f.write(
+                    f"DELETE FROM prices WHERE date >= '{month.isoformat()}' "
+                    f"AND date < '{next_month.isoformat()}';\n"
+                )
+                month = next_month
     for i in range(0, len(price_rows), PRICE_ROWS_PER_FILE):
         file_count += 1
         write_statements(
