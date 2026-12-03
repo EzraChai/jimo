@@ -56,6 +56,16 @@ https://developers.cloudflare.com/workers/runtime-apis/nodejs/
 Retrieve API references and limits from:
 `/kv/` · `/r2/` · `/d1/` · `/durable-objects/` · `/queues/` · `/vectorize/` · `/workers-ai/` · `/agents/`
 
+## Neon (production database)
+
+This project uses **Neon Free tier**. Constraints to design around:
+
+- 1 GB storage per project — bulk loads (PriceCatcher) must be mindful of total size; prefer COPY-style ingest over row-by-row inserts (see `ingest/`).
+- 100 CU-hours of compute per project per month (idle compute 0.25 CU, autoscale up to 2 CU with ~1–8 GB RAM). Sustained 24/7 traffic would exhaust the quota (~400 active hours at 0.25 CU); compute suspends until the next month.
+- Scale-to-zero after ~5 min of inactivity: the first query after idle pays a cold start (~0.5–1 s). No week-long auto-pause like Supabase.
+- Keep SQL lean anyway — proper indexes, bounded scans, LIMIT everywhere; derived tables (`latest_prices`, `price_history_daily`) exist so tools never aggregate the raw history.
+- Reach Neon from Workers via **Hyperdrive** using the **direct connection string** (pooling unchecked, `ep-...:5432`), not the pooled `-pooler` hostname — Hyperdrive does the pooling. Import scripts/CI use the direct string in `NEON_DB_URL`.
+
 ## Best Practices (conditional)
 
 If the application uses Durable Objects or Workflows, refer to the relevant best practices:

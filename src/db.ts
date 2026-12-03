@@ -8,7 +8,7 @@ export interface Db {
 }
 
 /**
- * A single Postgres connection to Supabase (via Hyperdrive in production).
+ * A single Postgres connection to Neon (via Hyperdrive in production).
  * One instance per incoming request: Hyperdrive keeps the real connection
  * pool warm, so connect/close are cheap.
  */

@@ -188,7 +188,7 @@ def main() -> None:
                 )
                 month = next_month
     # Prices load via COPY (bulk), not INSERT: row-at-a-time upserts over a WAN
-    # link to Supabase are orders of magnitude slower. The window delete above
+    # link to Neon are orders of magnitude slower. The window delete above
     # guarantees no primary-key conflicts for the COPY.
     for i in range(0, prices.height, PRICE_ROWS_PER_FILE):
         file_count += 1

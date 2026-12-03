@@ -36,9 +36,9 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      - name: Import SQL into Supabase
+      - name: Import SQL into Neon
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          NEON_DB_URL: ${{ secrets.NEON_DB_URL }}
         run: bun scripts/import.mjs
 
       - name: Commit updated geocode cache

@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 /**
  * Local Postgres stand-in for `bun run dev`: loads ingest/out/*.sql into
  * PGlite (WASM Postgres) and exposes it on the Postgres wire protocol, so the
- * Worker connects exactly like it would to Supabase:
+ * Worker connects exactly like it would to Neon:
  *
  *   export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_DB="postgres://postgres:postgres@127.0.0.1:5433/postgres"
  *   bun scripts/local-db.mjs        # in one terminal

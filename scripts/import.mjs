@@ -5,7 +5,7 @@ import { Client } from "pg";
 import { from as copyFrom } from "pg-copy-streams";
 
 /**
- * Import ingest/out/*.sql and *.tsv into the Supabase Postgres database.
+ * Import ingest/out/*.sql and *.tsv into the Neon Postgres database.
  * SQL files run as statement batches (upserts); price TSVs bulk-load via COPY,
  * which is orders of magnitude faster than INSERT over a WAN link. The
  * 003_prices_000.sql window-delete runs before the COPYs, so no PK conflicts.
@@ -14,12 +14,12 @@ import { from as copyFrom } from "pg-copy-streams";
  * by the ingest pipeline — truncate and reload the derived tables the tools
  * read instead of scanning the full history.
  *
- *   SUPABASE_DB_URL=postgres://... bun scripts/import.mjs
- *   SUPABASE_DB_URL=postgres://... bun scripts/import.mjs --prices-only
- *   SUPABASE_DB_URL=postgres://... bun scripts/import.mjs --concurrency=6
- *   SUPABASE_DB_URL=postgres://... bun scripts/import.mjs --start-from=003_prices_032
- *   SUPABASE_DB_URL=postgres://... bun scripts/import.mjs --files=003_prices_030.tsv,003_prices_031.tsv
- *   SUPABASE_DB_URL=postgres://... bun scripts/import.mjs --snapshot-only
+ *   NEON_DB_URL=postgres://... bun scripts/import.mjs
+ *   NEON_DB_URL=postgres://... bun scripts/import.mjs --prices-only
+ *   NEON_DB_URL=postgres://... bun scripts/import.mjs --concurrency=6
+ *   NEON_DB_URL=postgres://... bun scripts/import.mjs --start-from=003_prices_032
+ *   NEON_DB_URL=postgres://... bun scripts/import.mjs --files=003_prices_030.tsv,003_prices_031.tsv
+ *   NEON_DB_URL=postgres://... bun scripts/import.mjs --snapshot-only
  *
  * Files are partitioned across `concurrency` connections; each file is
  * idempotent, so interrupted runs resume safely with --start-from.
@@ -29,9 +29,9 @@ const RETRIES = 5;
 const RETRY_WAIT_S = 30;
 const DEFAULT_CONCURRENCY = 4;
 
-const url = process.env.SUPABASE_DB_URL;
+const url = process.env.NEON_DB_URL;
 if (!url) {
-	console.error("SUPABASE_DB_URL must be set to the Supabase direct connection string");
+	console.error("NEON_DB_URL must be set to the Neon direct connection string");
 	process.exit(1);
 }
 
