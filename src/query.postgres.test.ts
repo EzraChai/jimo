@@ -6,6 +6,9 @@ import {
 	cheapestBasket,
 	findCheapest,
 	findNearbyStores,
+	getLocalDeals,
+	getLocalPriceSummary,
+	getPriceDrops,
 	getPriceHistory,
 	resolveItem,
 	resolveLocation,
@@ -266,5 +269,92 @@ describe("getPriceHistory", () => {
 	it("scopes to a premise", async () => {
 		const history = await getPriceHistory(db, "00129", 30, undefined, "A0002");
 		expect(history).toHaveLength(2);
+	});
+});
+
+describe("getLocalDeals", () => {
+	it("returns the cheapest premises per item", async () => {
+		const items = [
+			{ item_code: "00129", item: "Beras Cap Rambutan (Super) 5kg", unit: "5kg", item_group: "Beras", item_category: "Beras" },
+		];
+		const results = await getLocalDeals(db, items, BANGSAR, 10, 7, 2);
+		expect(results).toHaveLength(2);
+		expect(results[0].price).toBe(23.0);
+		expect(results[0].item_code).toBe("00129");
+		expect(results[0].stale).toBe(true);
+		expect(results[1].price).toBe(25.9);
+		expect(results.every((r) => !r.outside_radius)).toBe(true);
+	});
+
+	it("falls back to the nearest stocking premise per missing item", async () => {
+		const items = [
+			{ item_code: "01564", item: "Ayam Segar Bulat", unit: "1kg", item_group: "Ayam", item_category: "Ayam" },
+		];
+		const results = await getLocalDeals(db, items, BANGSAR, 0.5, 7, 3);
+		expect(results).toHaveLength(1);
+		expect(results[0].outside_radius).toBe(true);
+		expect(results[0].premise_code).toBe("A0003");
+	});
+});
+
+describe("getPriceDrops", () => {
+	it("compares recent vs prior windows nationally", async () => {
+		const results = await getPriceDrops(db, ["00129"], 15, undefined, 10);
+		expect(results).toHaveLength(1);
+		const r = results[0];
+		expect(r.item_code).toBe("00129");
+		expect(r.direction).toBe("rise");
+		// recent: iso(1) rows 26.5, 25.9, 27.0; prior: iso(20) rows 24.9, 23.0
+		expect(r.recent_avg).toBeCloseTo(26.47, 1);
+		expect(r.prior_avg).toBeCloseTo(23.95, 1);
+		expect(r.change).toBeCloseTo(2.52, 1);
+	});
+
+	it("returns only drops when no items are given", async () => {
+		// the fixture only rises; seed a prior-window daily row for eggs so a drop exists
+		await db.query(
+			`INSERT INTO price_history_daily (item_code, date, premises, min_price, max_price, avg_price)
+			 VALUES ('01589', $1, 2, 15, 15, 15)`,
+			[iso(20)],
+		);
+		const results = await getPriceDrops(db, null, 15, undefined, 10);
+		expect(results).toHaveLength(1);
+		expect(results[0].item_code).toBe("01589");
+		expect(results[0].direction).toBe("drop");
+		// recent avg 13.2 vs prior 15
+		expect(results[0].change_pct).toBeCloseTo(-12, 0);
+	});
+
+	it("scopes to a district via raw prices", async () => {
+		const results = await getPriceDrops(db, ["00129"], 15, "KL", 10);
+		expect(results).toHaveLength(1);
+		// KL premises: A0001 (iso(1) 26.5) and A0004 (iso(20) 23.0)
+		expect(results[0].recent_avg).toBe(26.5);
+		expect(results[0].prior_avg).toBe(23.0);
+	});
+
+	it("omits items without data in both windows", async () => {
+		const results = await getPriceDrops(db, ["00129"], 7, undefined, 10);
+		expect(results).toHaveLength(0);
+	});
+});
+
+describe("getLocalPriceSummary", () => {
+	it("summarizes store coverage and per-item prices", async () => {
+		const items = [
+			{ item_code: "00129", item: "Beras Cap Rambutan (Super) 5kg", unit: "5kg", item_group: "Beras", item_category: "Beras" },
+		];
+		const summary = await getLocalPriceSummary(db, items, BANGSAR, 10, 7);
+		expect(summary.total_stores).toBe(3);
+		const types = new Map(summary.stores_by_type.map((t) => [t.premise_type, t.count]));
+		expect(types.get("Pasar Basah")).toBe(2);
+		expect(types.get("Hypermarket")).toBe(1);
+		const item = summary.items[0];
+		expect(item.premises_stocking).toBe(3);
+		expect(item.local_min).toBe(23.0);
+		expect(item.local_max).toBe(26.5);
+		expect(item.stale_prices).toBe(1);
+		// national avg over the 7-day window: only the iso(1) daily aggregate
+		expect(item.national_avg).toBeCloseTo(26.47, 1);
 	});
 });

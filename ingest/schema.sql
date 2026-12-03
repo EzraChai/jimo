@@ -31,8 +31,8 @@ CREATE INDEX IF NOT EXISTS idx_prices_premise_date ON prices (premise_code, date
 
 -- Newest recorded price per (premise, item): the ranking tools never need the
 -- full history, and reading it fresh from prices is too slow on small
--- instances. Reloaded from ingest/out/020_latest_prices.tsv (built client-side
--- by the ingest pipeline) by scripts/import.mjs after each price load.
+-- instances. Recomputed from the prices table by scripts/import.mjs after
+-- each price load.
 CREATE TABLE IF NOT EXISTS latest_prices (
 	premise_code TEXT NOT NULL,
 	item_code TEXT NOT NULL,
@@ -44,8 +44,8 @@ CREATE TABLE IF NOT EXISTS latest_prices (
 CREATE INDEX IF NOT EXISTS idx_latest_prices_item ON latest_prices (item_code);
 
 -- Daily per-item aggregates backing get_price_history's default (unscoped)
--- path; scoped (district/premise) queries read raw prices. Reloaded from
--- ingest/out/021_history_daily.tsv by scripts/import.mjs.
+-- path; scoped (district/premise) queries read raw prices. Recomputed from
+-- the prices table by scripts/import.mjs.
 CREATE TABLE IF NOT EXISTS price_history_daily (
 	item_code TEXT NOT NULL,
 	date TEXT NOT NULL,

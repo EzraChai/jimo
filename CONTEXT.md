@@ -1,6 +1,6 @@
-# ManaMurah
+# Jimo
 
-ManaMurah is a remote MCP server that helps students and families in Malaysia find the cheapest groceries and household essentials nearby, using the KPDN PriceCatcher dataset. MCP tools only; no frontend.
+Jimo is a remote MCP server that helps students and families in Malaysia find the cheapest groceries and household essentials nearby, using the KPDN PriceCatcher dataset. MCP tools only; no frontend.
 
 ## Language
 
@@ -52,4 +52,4 @@ A tool result of the form `{needs_clarification: true, query, candidates[]}` ret
 _Avoid_: Ambiguity error, best guess
 
 **Alias Map**:
-A curated static file mapping common English grocery terms to Bahasa Malaysia item names, guaranteeing essential-item matches for non-translating clients.
+A curated static file mapping common English grocery terms to Bahasa Malaysia item names, guaranteeing essential-item matches for non-translating clients. Languages beyond English and Bahasa Malaysia are the calling AI's job to translate before invoking a tool.

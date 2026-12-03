@@ -55,11 +55,18 @@ async function main() {
 	const list = await call("tools/list", {});
 	const tools = (list.result?.tools ?? []).map((t) => t.name);
 	check(
-		"tools/list returns the five tools",
-		tools.length === 5 &&
-			["search_items", "find_cheapest", "cheapest_basket", "find_nearby_stores", "get_price_history"].every((t) =>
-				tools.includes(t),
-			),
+		"tools/list returns the eight tools",
+		tools.length === 8 &&
+			[
+				"search_items",
+				"find_cheapest",
+				"cheapest_basket",
+				"find_nearby_stores",
+				"get_price_history",
+				"get_local_deals",
+				"get_price_drops",
+				"get_local_price_summary",
+			].every((t) => tools.includes(t)),
 		`got: ${tools.join(", ")}`,
 	);
 	check(
@@ -214,6 +221,65 @@ async function main() {
 		check(
 			"get_price_history rows carry date, prices and premise counts",
 			["date", "premises", "min_price", "max_price", "avg_price"].every((f) => f in historyRows[0]),
+		);
+	}
+
+	const deals = await callTool("get_local_deals", {
+		items: ["129", "1109"],
+		location: BANGSAR,
+		radius_km: 10,
+	});
+	const dealsContent = resultContent(deals);
+	const dealRows = dealsContent?.structured?.results ?? [];
+	check("get_local_deals returns per-item cheapest premises", dealRows.length > 0, dealsContent?.text);
+	if (dealRows.length > 0) {
+		const byItem = new Map();
+		for (const r of dealRows) {
+			const list = byItem.get(r.item_code) ?? [];
+			list.push(r.price);
+			byItem.set(r.item_code, list);
+		}
+		const rankedPerItem = [...byItem.values()].every((prices) =>
+			prices.every((p, i) => i === 0 || prices[i - 1] <= p),
+		);
+		check("get_local_deals ranks each item's premises by price ascending", rankedPerItem);
+		check(
+			"get_local_deals rows carry item, price, premise and distance fields",
+			["item_code", "item", "price", "premise", "distance_km", "price_collection_date"].every(
+				(f) => f in dealRows[0],
+			),
+		);
+	}
+
+	const drops = await callTool("get_price_drops", { days: 14, limit: 10 });
+	const dropsContent = resultContent(drops);
+	const dropRows = dropsContent?.structured?.results ?? [];
+	check("get_price_drops compares current and previous periods", dropRows.length > 0, dropsContent?.text);
+	if (dropRows.length > 0) {
+		check(
+			"get_price_drops rows carry averages and direction",
+			["recent_avg", "prior_avg", "change", "change_pct", "direction"].every((f) => f in dropRows[0]),
+		);
+		check(
+			"get_price_drops returns drops only when no items are given",
+			dropRows.every((r) => r.direction === "drop"),
+		);
+	}
+
+	const summary = await callTool("get_local_price_summary", { location: BANGSAR, radius_km: 10 });
+	const summaryContent = resultContent(summary);
+	const summaryStructured = summaryContent?.structured ?? {};
+	check(
+		"get_local_price_summary returns store coverage and item summaries",
+		(summaryStructured.total_stores ?? 0) > 0 && (summaryStructured.items?.length ?? 0) > 0,
+		summaryContent?.text,
+	);
+	if (summaryStructured.items?.length > 0) {
+		check(
+			"get_local_price_summary items carry local prices and national average",
+			["local_min", "local_avg", "local_max", "premises_stocking", "national_avg"].every(
+				(f) => f in summaryStructured.items[0],
+			),
 		);
 	}
 

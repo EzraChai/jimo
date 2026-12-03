@@ -52,7 +52,7 @@ export const ATTRIBUTION = [
 ];
 
 const NOMINATIM_SEARCH = "https://nominatim.openstreetmap.org/search";
-const NOMINATIM_UA = "ManaMurah/0.1 (MCP price discovery server; results cached)";
+const NOMINATIM_UA = "Jimo/0.1 (MCP price discovery server; results cached)";
 
 export function tokenize(query: string): string[] {
 	return translateQuery(query)
@@ -643,4 +643,311 @@ export async function getPriceHistory(
 	}
 	sql += " GROUP BY date ORDER BY date";
 	return db.query<PriceHistoryPoint>(sql, params);
+}
+
+export interface DealResult {
+	item_code: string;
+	item: string;
+	unit: string;
+	price: number;
+	price_collection_date: string;
+	stale: boolean;
+	premise_code: string;
+	premise: string;
+	premise_note: string | null;
+	premise_type: string;
+	address: string;
+	district: string;
+	state: string;
+	distance_km: number;
+	location_precision: string | null;
+	google_maps_url: string | null;
+	outside_radius: boolean;
+}
+
+/**
+ * Per-item cheapest prices across all premises in the radius — a deals list,
+ * not a per-premise ranking like cheapest_basket. Items with no in-radius
+ * listing fall back to their single nearest stocking premise (flagged
+ * outside_radius).
+ */
+export async function getLocalDeals(
+	db: Db,
+	items: ItemRow[],
+	origin: { lat: number; lng: number },
+	radiusKm: number,
+	windowDays: number,
+	perItemLimit: number,
+): Promise<DealResult[]> {
+	const windowStart = new Date(Date.now() - windowDays * 86400000).toISOString().slice(0, 10);
+	const itemByCode = new Map(items.map((i) => [i.item_code, i]));
+	const inRadius = filterPriceOutliers(await newestPrices(db, items.map((i) => i.item_code), origin, radiusKm))
+		.kept.filter(
+			(r) => itemByCode.has(r.item_code) && haversineKm(origin.lat, origin.lng, r.lat, r.lng) <= radiusKm + 0.05,
+		);
+	const missing = items.filter((i) => !inRadius.some((r) => r.item_code === i.item_code));
+	const fallback = new Map<string, NewestPriceRow>();
+	if (missing.length > 0) {
+		const all = filterPriceOutliers(
+			await newestPrices(db, missing.map((i) => i.item_code), origin, null),
+		).kept;
+		for (const r of all) {
+			if (!itemByCode.has(r.item_code)) continue;
+			const cur = fallback.get(r.item_code);
+			if (
+				!cur ||
+				haversineKm(origin.lat, origin.lng, r.lat, r.lng) <
+					haversineKm(origin.lat, origin.lng, cur.lat, cur.lng)
+			) {
+				fallback.set(r.item_code, r);
+			}
+		}
+	}
+	const byItem = new Map<string, NewestPriceRow[]>();
+	for (const r of inRadius) {
+		const list = byItem.get(r.item_code) ?? [];
+		list.push(r);
+		byItem.set(r.item_code, list);
+	}
+	for (const r of fallback.values()) {
+		const list = byItem.get(r.item_code) ?? [];
+		list.push(r);
+		byItem.set(r.item_code, list);
+	}
+	const results: DealResult[] = [];
+	for (const item of items) {
+		const list = (byItem.get(item.item_code) ?? [])
+			.slice()
+			.sort(
+				(a, b) =>
+					a.price - b.price ||
+					haversineKm(origin.lat, origin.lng, a.lat, a.lng) -
+						haversineKm(origin.lat, origin.lng, b.lat, b.lng) ||
+					b.date.localeCompare(a.date),
+			)
+			.slice(0, perItemLimit);
+		for (const r of list) {
+			const distance = haversineKm(origin.lat, origin.lng, r.lat, r.lng);
+			results.push({
+				item_code: item.item_code,
+				item: item.item,
+				unit: item.unit,
+				price: r.price,
+				price_collection_date: r.date,
+				stale: r.date < windowStart,
+				premise_code: r.premise_code,
+				premise: r.premise,
+				premise_note: rebrandNote(r.premise),
+				premise_type: r.premise_type,
+				address: r.address,
+				district: r.district,
+				state: r.state,
+				distance_km: Math.round(distance * 10) / 10,
+				location_precision: r.location_precision,
+				google_maps_url:
+					r.location_precision === "district_approximate" ? null : googleMapsUrl(r.lat, r.lng),
+				outside_radius: r.premise_code === fallback.get(r.item_code)?.premise_code,
+			});
+		}
+	}
+	return results;
+}
+
+export interface PriceDropResult {
+	item_code: string;
+	item: string;
+	unit: string;
+	recent_avg: number;
+	prior_avg: number;
+	change: number;
+	change_pct: number;
+	direction: "drop" | "rise";
+	recent_premises: number;
+}
+
+/**
+ * Average recorded price in the recent `days` window versus the `days` before
+ * that, per item. National scope reads price_history_daily; a district scope
+ * aggregates raw prices for that district's premises. Items without data in
+ * both windows are omitted (the direction would be unknown).
+ */
+export async function getPriceDrops(
+	db: Db,
+	itemCodes: string[] | null,
+	days: number,
+	district: string | undefined,
+	limit: number,
+): Promise<PriceDropResult[]> {
+	const today = new Date().toISOString().slice(0, 10);
+	const recentStart = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+	const priorStart = new Date(Date.now() - 2 * days * 86400000).toISOString().slice(0, 10);
+	const params: (string | number)[] = [priorStart, recentStart, today];
+	const codeClause = itemCodes
+		? ` AND item_code IN (${itemCodes.map((_, i) => `$${i + 4}`).join(", ")})`
+		: "";
+	params.push(...(itemCodes ?? []));
+	const having =
+		" HAVING COUNT(*) FILTER (WHERE date >= $2) > 0 AND COUNT(*) FILTER (WHERE date < $2) > 0";
+	const sql = district
+		? `SELECT item_code,
+				AVG(price) FILTER (WHERE date >= $2) AS recent_avg,
+				AVG(price) FILTER (WHERE date < $2) AS prior_avg,
+				COUNT(DISTINCT premise_code) FILTER (WHERE date >= $2)::int AS recent_premises
+			FROM prices
+			WHERE date >= $1 AND date <= $3 AND premise_code IN
+				(SELECT premise_code FROM premises WHERE lower(district) = lower($${params.length + 1}))${codeClause}
+			GROUP BY item_code${having}`
+		: `SELECT item_code,
+				AVG(avg_price) FILTER (WHERE date >= $2) AS recent_avg,
+				AVG(avg_price) FILTER (WHERE date < $2) AS prior_avg,
+				MAX(premises) FILTER (WHERE date >= $2)::int AS recent_premises
+			FROM price_history_daily
+			WHERE date >= $1 AND date <= $3${codeClause}
+			GROUP BY item_code${having}`;
+	if (district) params.push(district);
+	const rows = await db.query<{
+		item_code: string;
+		recent_avg: number;
+		prior_avg: number;
+		recent_premises: number;
+	}>(sql, params);
+	if (rows.length === 0) {
+		return [];
+	}
+	const itemRows = await db.query<ItemRow>(
+		`SELECT item_code, item, unit, item_group, item_category FROM items
+		 WHERE item_code IN (${rows.map((_, i) => `$${i + 1}`).join(", ")})`,
+		rows.map((r) => r.item_code),
+	);
+	const itemByCode = new Map(itemRows.map((i) => [i.item_code, i]));
+	const results = rows
+		.filter((r) => itemByCode.has(r.item_code))
+		.map((r) => {
+			const item = itemByCode.get(r.item_code)!;
+			const change = Math.round((r.recent_avg - r.prior_avg) * 100) / 100;
+			return {
+				item_code: r.item_code,
+				item: item.item,
+				unit: item.unit,
+				recent_avg: Math.round(r.recent_avg * 100) / 100,
+				prior_avg: Math.round(r.prior_avg * 100) / 100,
+				change,
+				change_pct: Math.round((change / r.prior_avg) * 1000) / 10,
+				direction: change < 0 ? ("drop" as const) : ("rise" as const),
+				recent_premises: r.recent_premises,
+			};
+		})
+		.sort((a, b) => a.change_pct - b.change_pct);
+	const filtered = itemCodes ? results : results.filter((r) => r.direction === "drop");
+	return filtered.slice(0, limit);
+}
+
+export interface StoreTypeCount {
+	premise_type: string | null;
+	count: number;
+}
+
+export interface LocalItemSummary {
+	item_code: string;
+	item: string;
+	unit: string;
+	premises_stocking: number;
+	local_min: number;
+	local_avg: number;
+	local_max: number;
+	stale_prices: number;
+	national_avg: number | null;
+}
+
+export interface LocalPriceSummary {
+	total_stores: number;
+	stores_by_type: StoreTypeCount[];
+	items: LocalItemSummary[];
+	window_days: number;
+}
+
+/**
+ * Store coverage by type within the radius plus a per-item local price summary
+ * (min/avg/max, stocking premise count, staleness) against the national
+ * average over the same window.
+ */
+export async function getLocalPriceSummary(
+	db: Db,
+	items: ItemRow[],
+	origin: { lat: number; lng: number },
+	radiusKm: number,
+	windowDays: number,
+): Promise<LocalPriceSummary> {
+	const windowStart = new Date(Date.now() - windowDays * 86400000).toISOString().slice(0, 10);
+	const dLat = radiusKm / 111;
+	const dLng = radiusKm / (111 * Math.cos((origin.lat * Math.PI) / 180));
+	const stores = await db.query<PremiseCoordRow>(
+		`SELECT premise_code, premise, address, premise_type, state, district, lat, lng, location_precision
+		 FROM premises
+		 WHERE lat IS NOT NULL AND lat >= $1 AND lat <= $2 AND lng >= $3 AND lng <= $4`,
+		[origin.lat - dLat, origin.lat + dLat, origin.lng - dLng, origin.lng + dLng],
+	);
+	const inRadius = stores.filter((s) => haversineKm(origin.lat, origin.lng, s.lat, s.lng) <= radiusKm + 0.05);
+	const byType = new Map<string | null, number>();
+	for (const s of inRadius) {
+		byType.set(s.premise_type, (byType.get(s.premise_type) ?? 0) + 1);
+	}
+	const storesByType = [...byType.entries()]
+		.map(([premise_type, count]) => ({ premise_type, count }))
+		.sort((a, b) => b.count - a.count);
+
+	const itemCodes = items.map((i) => i.item_code);
+	const rows = itemCodes.length
+		? filterPriceOutliers(await newestPrices(db, itemCodes, origin, radiusKm)).kept.filter(
+				(r) =>
+					items.some((i) => i.item_code === r.item_code) &&
+					haversineKm(origin.lat, origin.lng, r.lat, r.lng) <= radiusKm + 0.05,
+			)
+		: [];
+	const national =
+		itemCodes.length > 0
+			? await db.query<{ item_code: string; national_avg: number }>(
+					`SELECT item_code, AVG(avg_price) AS national_avg
+					 FROM price_history_daily
+					 WHERE date >= $${itemCodes.length + 1} AND item_code IN (${itemCodes
+							.map((_, i) => `$${i + 1}`)
+							.join(", ")})
+					 GROUP BY item_code`,
+					[...itemCodes, windowStart],
+				)
+			: [];
+	const nationalByCode = new Map(national.map((n) => [n.item_code, n.national_avg]));
+	const itemByCode = new Map(items.map((i) => [i.item_code, i]));
+	const byItem = new Map<string, { prices: number[]; stale: number }>();
+	for (const r of rows) {
+		if (!itemByCode.has(r.item_code)) continue;
+		const entry = byItem.get(r.item_code) ?? { prices: [], stale: 0 };
+		entry.prices.push(r.price);
+		if (r.date < windowStart) entry.stale++;
+		byItem.set(r.item_code, entry);
+	}
+	const round2 = (n: number) => Math.round(n * 100) / 100;
+	const itemSummaries = items.map((item) => {
+		const entry = byItem.get(item.item_code);
+		const prices = entry?.prices ?? [];
+		return {
+			item_code: item.item_code,
+			item: item.item,
+			unit: item.unit,
+			premises_stocking: prices.length,
+			local_min: prices.length ? round2(Math.min(...prices)) : 0,
+			local_avg: prices.length ? round2(prices.reduce((s, p) => s + p, 0) / prices.length) : 0,
+			local_max: prices.length ? round2(Math.max(...prices)) : 0,
+			stale_prices: entry?.stale ?? 0,
+			national_avg: nationalByCode.has(item.item_code)
+				? round2(nationalByCode.get(item.item_code)!)
+				: null,
+		};
+	});
+	return {
+		total_stores: inRadius.length,
+		stores_by_type: storesByType,
+		items: itemSummaries,
+		window_days: windowDays,
+	};
 }

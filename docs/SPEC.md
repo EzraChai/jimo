@@ -1,4 +1,4 @@
-# ManaMurah — Spec & Handoff Roadmap
+# Jimo — Spec & Handoff Roadmap
 
 Decision-complete specification for a remote MCP server for Malaysian local grocery price discovery. All decisions were settled through wayfinder grilling (rounds 1–3); this document is the handoff to the coding agent. Implementation code does not exist yet; this is the plan.
 
@@ -25,7 +25,7 @@ A deployed, public remote MCP server on Cloudflare Workers that lets an MCP clie
 | D9 | Item matching | BM names primary; tool descriptions instruct LLM clients to translate; static English Alias Map guarantees ~30 common essentials. Multi-match items flow through D5. |
 | D10 | Validation | Explicit rejection with clear messages for `radius_km > 10`, `window_days > 30`, basket > 20 items, unknown codes. Only `limit` clamps silently. |
 | D11 | Auth | Public (authless) remote MCP; Cloudflare rate limiting on `/mcp`. OAuth is post-hackathon. |
-| D12 | Refresh | Scheduled: GitHub Actions cron daily (~13:30 MYT, after the 12:00 MYT file rewrite). Same script as seed: `--days 90` seed, `--days 3` daily. |
+| D12 | Refresh | Scheduled: GitHub Actions cron daily (~13:30 MYT, after the 12:00 MYT file rewrite). Same script as seed: `--days 45` seed, `--days 3` daily (45-day prune). |
 | D13 | Directions | `google_maps_url` constructed as `https://www.google.com/maps/dir/?api=1&destination=<lat>,<lng>` — no Google API key, no cost, no transport-cost calculation. Omitted (null) for `district_approximate` premises so approximate points never mislead directions. |
 
 ## 3. Data source facts (verified Dec 2026)
@@ -34,7 +34,7 @@ A deployed, public remote MCP server on Cloudflare Workers that lets an MCP clie
 - **Storage**: `https://storage.data.gov.my/pricecatcher/pricecatcher_YYYY-MM.parquet` (or `.csv`); current month file **rewritten daily at 12:00 MYT**, ~1-day lag; months finalized at month end; history back to 2022-01.
 - **`lookup_item.csv`**: `item_code, item, unit, item_group, item_category` — 797 items.
 - **`lookup_premise.csv`**: `premise_code, premise, address, premise_type, state, district` — 3,932 premises. **No lat/lon.** District/state are columns here; old `lookup_district`/`lookup_state` files are gone (404).
-- **Monthly price rows**: ~1.4M (~62k/day). 90-day seed ≈ 4–6M rows.
+- **Monthly price rows**: ~1.4M (~62k/day). 45-day seed ≈ 2.5M rows.
 - **Joins**: `pricecatcher.premise_code → lookup_premise.premise_code`; `item_code → lookup_item.item_code`.
 - **Gotcha**: `item_code`/`premise_code` are zero-padded strings (`00001`). They are **TEXT** in D1, never INTEGER, or every join silently breaks.
 - **Address quality**: free-text, often malformed; even successful Nominatim geocodes can be nearby-street matches. Trust only what's flagged.
@@ -132,7 +132,7 @@ cheapest_basket(
 ## 9. Done definition (demo day)
 
 1. Worker deployed, public `/mcp` answering over Streamable HTTP.
-2. D1 seeded (90 days) by the same pipeline the GHA refresh runs; the scheduled refresh has executed at least once.
+2. D1 seeded (45 days) by the same pipeline the GHA refresh runs; the scheduled refresh has executed at least once.
 3. All three tools verified against a scripted scenario including: one Clarification, one stale-price case, one empty-radius → beyond-radius fallback.
 4. README: MCP client config JSON (one paste), attribution, known-issues list.
 5. Demo narrative: **a student in Bangsar, KL buying a 5-item basket** (rice, eggs, cooking oil, onion, chicken) — dense coverage, disambiguation + distance spread + stale flags all demonstrable.
@@ -161,7 +161,7 @@ cheapest_basket(
 
 Assumes full availability each day; shift later days if a demo/presentation date lands earlier.
 
-**Day 1 — Data foundation.** D1 schema (§5; TEXT codes). Ingestion script skeleton: download lookups + 90-day window, Polars transform, SQL emit, batched `wrangler d1 execute` import. Exit: `prices`/`items`/`premises` (no coords yet) loaded locally; row counts sanity-checked against §3.
+**Day 1 — Data foundation.** D1 schema (§5; TEXT codes). Ingestion script skeleton: download lookups + 45-day window, Polars transform, SQL emit, batched `wrangler d1 execute` import. Exit: `prices`/`items`/`premises` (no coords yet) loaded locally; row counts sanity-checked against §3.
 
 **Day 2 — Geocoding.** Nominatim batch over ungeocoded premises (single-thread, 4 req/min in GHA, 1 req/s locally); District Centroid fallback; `location_precision` set; districts table built; geocode results persisted to D1. Exit: all 3,932 premises have coordinates.
 

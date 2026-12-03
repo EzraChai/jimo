@@ -9,7 +9,7 @@ import urllib.request
 import polars as pl
 
 BASE_URL = "https://storage.data.gov.my/pricecatcher"
-USER_AGENT = "manamurah-ingest/0.1"
+USER_AGENT = "jimo-ingest/0.1"
 PRICE_ROWS_PER_FILE = 100_000
 LOOKUP_STATEMENT_ROWS = 200
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -97,12 +97,12 @@ def read_csv(path: str) -> list[dict[str, str]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Download PriceCatcher data and emit Postgres SQL")
-    parser.add_argument("--days", type=int, default=90)
+    parser.add_argument("--days", type=int, default=45)
     parser.add_argument(
         "--keep-days",
         type=int,
-        default=0,
-        help="prune prices older than this many days (default: no pruning)",
+        default=45,
+        help="prune prices older than this many days (default: 45, matching the window)",
     )
     parser.add_argument("--datadir", default=DEFAULT_DATA)
     parser.add_argument("--outdir", default=DEFAULT_OUT)
@@ -189,7 +189,9 @@ def main() -> None:
                 month = next_month
     # Prices load via COPY (bulk), not INSERT: row-at-a-time upserts over a WAN
     # link to Neon are orders of magnitude slower. The window delete above
-    # guarantees no primary-key conflicts for the COPY.
+    # guarantees no primary-key conflicts for the COPY. The derived tables
+    # (latest_prices, price_history_daily) are recomputed from the database by
+    # scripts/import.mjs after the COPYs, so they are not emitted here.
     for i in range(0, prices.height, PRICE_ROWS_PER_FILE):
         file_count += 1
         prices[i : i + PRICE_ROWS_PER_FILE].select(
@@ -199,39 +201,6 @@ def main() -> None:
             separator="\t",
             include_header=False,
         )
-    # Newest recorded price per (premise, item): the ranking tools read this
-    # snapshot instead of scanning the full history (too slow on small
-    # instances). Computed here, client-side, so loading it is a tiny COPY.
-    latest = (
-        prices.sort("date")
-        .unique(subset=["premise_code", "item_code"], keep="last")
-        .select("premise_code", "item_code", "price", "date")
-    )
-    latest.write_csv(
-        os.path.join(outdir, "020_latest_prices.tsv"),
-        separator="\t",
-        include_header=False,
-    )
-    # Daily per-item aggregates for get_price_history's default (unscoped)
-    # path: aggregating one item's raw rows on small instances is too slow, so
-    # the series is precomputed here and loaded as a tiny table.
-    history = (
-        prices.group_by("item_code", "date")
-        .agg(
-            pl.col("premise_code").n_unique().alias("premises"),
-            pl.col("price").min().alias("min_price"),
-            pl.col("price").max().alias("max_price"),
-            pl.col("price").mean().alias("avg_price"),
-        )
-        .select("item_code", "date", "premises", "min_price", "max_price", "avg_price")
-        .sort("item_code", "date")
-    )
-    history.write_csv(
-        os.path.join(outdir, "021_history_daily.tsv"),
-        separator="\t",
-        include_header=False,
-    )
-
     distinct_dates = prices.select(pl.col("date").n_unique()).item()
     active_premises = prices.select(pl.col("premise_code").n_unique()).item()
     active_items = prices.select(pl.col("item_code").n_unique()).item()
@@ -242,8 +211,8 @@ def main() -> None:
     print(f"lookup: {len(items)} items, {len(premises)} premises")
     print(f"date range in data: {prices['date'].min()} .. {prices['date'].max()}")
     print(
-        f"emitted {file_count} price files, latest snapshot ({latest.height} rows), "
-        f"daily history ({history.height} rows) to {outdir}"
+        f"emitted {file_count} price files to {outdir} "
+        f"(derived tables are recomputed in the database by scripts/import.mjs)"
     )
 
 

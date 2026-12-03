@@ -11,12 +11,19 @@ import urllib.parse
 import urllib.request
 
 NOMINATIM_SEARCH = "https://nominatim.openstreetmap.org/search"
-USER_AGENT = "ManaMurah/0.1 (hackathon local price discovery; one-time batch geocoding, results cached)"
+USER_AGENT = "Jimo/0.1 (hackathon local price discovery; one-time batch geocoding, results cached)"
 MAX_RETRIES = 5
 POSTCODE_RE = re.compile(r"\b\d{5}\b")
 PO_BOX_RE = re.compile(r"peti\s*surat|p\.?\s*o\.?\s*box", re.IGNORECASE)
 MAX_QUERY_LEN = 200
 MAX_POSTCODE_VARIANTS = 2
+
+# Nominatim result classes that are actual point features (the premise or the
+# building it sits in). Street, suburb, town and locality matches are
+# aggregates: their coordinates are centroids shared by every premise on that
+# street/town, so they must not be labelled "premise" precision.
+POINT_CATEGORIES = {"shop", "amenity", "building", "office", "tourism", "leisure", "historic", "man_made", "craft"}
+POINT_PLACE_TYPES = {"house", "premises"}
 
 # Tokens a Nominatim display_name must contain for a result to be accepted
 # for a premise in that state. Without this gate Nominatim happily matches
@@ -57,13 +64,13 @@ def read_csv(path: str) -> list[dict[str, str]]:
 
 
 def write_csv(path: str, columns: list[str], rows: list[dict[str, str]]) -> None:
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".part"
-    with open(tmp, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=columns)
-        writer.writeheader()
-        writer.writerows(rows)
-    os.replace(tmp, path)
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	tmp = path + ".part"
+	with open(tmp, "w", newline="") as f:
+		writer = csv.DictWriter(f, fieldnames=columns, restval="")
+		writer.writeheader()
+		writer.writerows(rows)
+	os.replace(tmp, path)
 
 
 def load_premise_cache(path: str) -> dict[str, dict]:
@@ -75,8 +82,18 @@ def load_query_cache(path: str) -> dict[str, dict]:
 
 
 def save_caches(premise_path: str, query_path: str, premises: dict, queries: dict) -> None:
-    write_csv(premise_path, ["premise_code", "status", "precision", "lat", "lng", "label"], list(premises.values()))
-    write_csv(query_path, ["query", "status", "lat", "lng", "label"], list(queries.values()))
+	write_csv(premise_path, ["premise_code", "status", "precision", "lat", "lng", "label"], list(premises.values()))
+	write_csv(
+		query_path,
+		["query", "status", "lat", "lng", "label", "cat", "typ"],
+		list(queries.values()),
+	)
+
+
+def is_point_feature(cat: str, typ: str) -> bool:
+	if cat in POINT_CATEGORIES:
+		return True
+	return cat == "place" and typ in POINT_PLACE_TYPES
 
 
 def state_context(state: str) -> str:
@@ -99,7 +116,7 @@ def query_variants(premise: dict[str, str]) -> list[tuple[str, str]]:
 	PO-box segments are never mistaken for postcodes (their 5-digit numbers
 	are PO box ids, which match Nominatim PO-box facilities elsewhere).
 	"""
-	address = (premise.get("address") or "").strip()
+	address = re.sub(r"\s+", " ", (premise.get("address") or "")).strip()
 	district = (premise.get("district") or "").strip()
 	context = ", ".join(p for p in (district, state_context(premise.get("state") or "")) if p)
 	variants: list[tuple[str, str]] = []
@@ -147,11 +164,13 @@ def nominatim(query: str, premise: dict[str, str]) -> dict | None:
 					# same-named place in the wrong region; treat as a miss
 					# so the ladder falls through to the next variant
 					return None
-				return {
-					"lat": float(top["lat"]),
-					"lng": float(top["lon"]),
-					"label": label,
-				}
+			return {
+				"lat": float(top["lat"]),
+				"lng": float(top["lon"]),
+				"label": label,
+				"cat": str(top.get("category") or ""),
+				"typ": str(top.get("type") or ""),
+			}
 		except urllib.error.HTTPError as e:
 			if e.code in (429, 503, 629):
 				time.sleep(60 * (attempt + 1))
@@ -167,6 +186,15 @@ def run(args: argparse.Namespace) -> None:
     all_premises = read_csv(os.path.join(args.datadir, "lookup_premise.csv"))
     premise_cache = load_premise_cache(args.premise_cache)
     query_cache = load_query_cache(args.query_cache)
+    # --redo-premise drops cached premise-precision results so the ladder runs
+    # again under the point-feature rule (one-time repair after the class gate
+    # was added; queries without a cached class are re-fetched, not re-run for
+    # every future run).
+    if args.redo_premise:
+        dropped = {c for c, r in premise_cache.items() if r.get("precision") == "premise"}
+        for c in dropped:
+            del premise_cache[c]
+        print(f"redo: dropped {len(dropped)} premise-precision rows for re-evaluation", flush=True)
     pending = [p for p in all_premises if p["premise_code"] not in premise_cache]
     if args.limit:
         pending = pending[: args.limit]
@@ -181,7 +209,14 @@ def run(args: argparse.Namespace) -> None:
         resolved = None
         for variant, precision in query_variants(premise):
             cached = query_cache.get(variant)
-            if cached is None:
+            # old cache entries predate the class gate; re-fetch once so the
+            # premise variant can be judged as point feature or aggregate
+            needs_fetch = cached is None or (
+                precision == "premise"
+                and cached.get("status") == "ok"
+                and not cached.get("cat")
+            )
+            if needs_fetch:
                 time.sleep(args.interval)
                 requests_made += 1
                 try:
@@ -197,6 +232,8 @@ def run(args: argparse.Namespace) -> None:
                         "lat": "",
                         "lng": "",
                         "label": "",
+                        "cat": "",
+                        "typ": "",
                     }
                 else:
                     query_cache[variant] = {
@@ -205,9 +242,18 @@ def run(args: argparse.Namespace) -> None:
                         "lat": str(result["lat"]),
                         "lng": str(result["lng"]),
                         "label": result["label"],
+                        "cat": result["cat"],
+                        "typ": result["typ"],
                     }
                 cached = query_cache[variant]
             if cached and cached["status"] == "ok":
+                if precision == "premise" and not is_point_feature(
+                    cached.get("cat", ""), cached.get("typ", "")
+                ):
+                    # Nominatim matched a street/suburb/town: its coordinate is
+                    # a shared centroid, not this premise. Fall through to the
+                    # postcode/district variants instead of over-claiming.
+                    continue
                 resolved = (cached, precision)
                 break
         if resolved:
@@ -363,6 +409,7 @@ def main() -> None:
     p_run.add_argument("--query-cache", default=DEFAULT_QUERY_CACHE)
     p_run.add_argument("--limit", type=int, default=0)
     p_run.add_argument("--interval", type=float, default=1.0, help="seconds between requests (1.0 one-time batch, 15.0 recurring)")
+    p_run.add_argument("--redo-premise", action="store_true", help="re-evaluate cached premise-precision geocodes under the point-feature rule")
     p_run.set_defaults(func=run)
 
     p_status = sub.add_parser("status", help="show cache counts")
