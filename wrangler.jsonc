@@ -12,16 +12,13 @@
 		"enabled": true,
 	},
 	// Neon Postgres reached via Hyperdrive (config "manamurah-db").
-	// NOTE: the id below still points at the old Supabase-backed config —
-	// recreate it against Neon and paste the new id:
-	//   bunx wrangler hyperdrive create manamurah-db --connection-string="postgres://USER:PASS@ep-<name>.<region>.aws.neon.tech:5432/neondb?sslmode=require"
 	// Local dev connects straight to Neon instead:
 	//   export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_DB="postgres://..."
 	"hyperdrive": [
 		{
-			"binding": "HYPERDRIVE",
-			"id": "b30f027735f6415eb939b51119aa7d5d",
-		},
+			"binding": "DB",
+			"id": "b30f027735f6415eb939b51119aa7d5d"
+		}
 	],
 	"upload_source_maps": true,
 	/**
