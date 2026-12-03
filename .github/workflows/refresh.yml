@@ -13,6 +13,10 @@ on:
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    # the geocode-cache commit step pushes with the default GITHUB_TOKEN,
+    # which is read-only unless granted write access here
+    permissions:
+      contents: write
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
