@@ -11,11 +11,13 @@
 	"observability": {
 		"enabled": true
 	},
-	"d1_databases": [
+	// Supabase Postgres reached via Hyperdrive (config "manamurah-db").
+	// Local dev connects straight to Supabase instead:
+	//   export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_DB="postgres://..."
+	"hyperdrive": [
 		{
 			"binding": "DB",
-			"database_name": "manamurah-db",
-			"database_id": "4ea3f113-80de-4a81-b46d-aeb4926b28ac"
+			"id": "8cad0f97c7e347b08539602ddd85c594"
 		}
 	],
 	"upload_source_maps": true

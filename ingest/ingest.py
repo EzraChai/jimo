@@ -10,10 +10,8 @@ import polars as pl
 
 BASE_URL = "https://storage.data.gov.my/pricecatcher"
 USER_AGENT = "manamurah-ingest/0.1"
-PRICE_STATEMENT_ROWS = 1000
 PRICE_ROWS_PER_FILE = 100_000
 LOOKUP_STATEMENT_ROWS = 200
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_DATA = os.path.join(HERE, "data")
 DEFAULT_OUT = os.path.join(HERE, "out")
@@ -53,12 +51,6 @@ def sql_str(value: str | None) -> str:
     if value is None:
         return "NULL"
     return "'" + value.replace("'", "''") + "'"
-
-
-def sql_num(value: float | None) -> str:
-    if value is None:
-        return "NULL"
-    return str(value)
 
 
 def write_statements(
@@ -104,7 +96,7 @@ def read_csv(path: str) -> list[dict[str, str]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Download PriceCatcher data and emit D1 SQL")
+    parser = argparse.ArgumentParser(description="Download PriceCatcher data and emit Postgres SQL")
     parser.add_argument("--days", type=int, default=90)
     parser.add_argument(
         "--keep-days",
@@ -150,9 +142,11 @@ def main() -> None:
     ]
     write_statements(
         os.path.join(outdir, "001_items.sql"),
-        "INSERT OR REPLACE INTO items (item_code, item, unit, item_group, item_category)",
+        "INSERT INTO items (item_code, item, unit, item_group, item_category)",
         item_rows,
         LOOKUP_STATEMENT_ROWS,
+        " ON CONFLICT (item_code) DO UPDATE SET item=excluded.item, unit=excluded.unit, "
+        "item_group=excluded.item_group, item_category=excluded.item_category",
     )
 
     premises = read_csv(lookup_premise)
@@ -171,14 +165,10 @@ def main() -> None:
     )
 
     prices = load_prices(args.datadir, window_start_str)
-    price_rows = [
-        f"({sql_str(r['date'])}, {sql_str(r['premise_code'])}, {sql_str(r['item_code'])}, {sql_num(r['price'])})"
-        for r in prices.iter_rows(named=True)
-    ]
     file_count = 0
     with open(os.path.join(outdir, "003_prices_000.sql"), "w") as f:
-        # D1 storage operations time out on single bulk deletes over millions of
-        # indexed rows; delete the window in day-sized statements instead.
+        # Delete the window in day-sized statements so each transaction stays
+        # short regardless of table size.
         for offset in range((today - window_start).days + 1):
             day = (window_start + dt.timedelta(days=offset)).isoformat()
             f.write(f"DELETE FROM prices WHERE date = '{day}';\n")
@@ -197,14 +187,50 @@ def main() -> None:
                     f"AND date < '{next_month.isoformat()}';\n"
                 )
                 month = next_month
-    for i in range(0, len(price_rows), PRICE_ROWS_PER_FILE):
+    # Prices load via COPY (bulk), not INSERT: row-at-a-time upserts over a WAN
+    # link to Supabase are orders of magnitude slower. The window delete above
+    # guarantees no primary-key conflicts for the COPY.
+    for i in range(0, prices.height, PRICE_ROWS_PER_FILE):
         file_count += 1
-        write_statements(
-            os.path.join(outdir, f"003_prices_{file_count:03d}.sql"),
-            "INSERT OR REPLACE INTO prices (date, premise_code, item_code, price)",
-            price_rows[i : i + PRICE_ROWS_PER_FILE],
-            PRICE_STATEMENT_ROWS,
+        prices[i : i + PRICE_ROWS_PER_FILE].select(
+            "date", "premise_code", "item_code", "price"
+        ).write_csv(
+            os.path.join(outdir, f"003_prices_{file_count:03d}.tsv"),
+            separator="\t",
+            include_header=False,
         )
+    # Newest recorded price per (premise, item): the ranking tools read this
+    # snapshot instead of scanning the full history (too slow on small
+    # instances). Computed here, client-side, so loading it is a tiny COPY.
+    latest = (
+        prices.sort("date")
+        .unique(subset=["premise_code", "item_code"], keep="last")
+        .select("premise_code", "item_code", "price", "date")
+    )
+    latest.write_csv(
+        os.path.join(outdir, "020_latest_prices.tsv"),
+        separator="\t",
+        include_header=False,
+    )
+    # Daily per-item aggregates for get_price_history's default (unscoped)
+    # path: aggregating one item's raw rows on small instances is too slow, so
+    # the series is precomputed here and loaded as a tiny table.
+    history = (
+        prices.group_by("item_code", "date")
+        .agg(
+            pl.col("premise_code").n_unique().alias("premises"),
+            pl.col("price").min().alias("min_price"),
+            pl.col("price").max().alias("max_price"),
+            pl.col("price").mean().alias("avg_price"),
+        )
+        .select("item_code", "date", "premises", "min_price", "max_price", "avg_price")
+        .sort("item_code", "date")
+    )
+    history.write_csv(
+        os.path.join(outdir, "021_history_daily.tsv"),
+        separator="\t",
+        include_header=False,
+    )
 
     distinct_dates = prices.select(pl.col("date").n_unique()).item()
     active_premises = prices.select(pl.col("premise_code").n_unique()).item()
@@ -215,7 +241,10 @@ def main() -> None:
     )
     print(f"lookup: {len(items)} items, {len(premises)} premises")
     print(f"date range in data: {prices['date'].min()} .. {prices['date'].max()}")
-    print(f"emitted {file_count} price files to {outdir}")
+    print(
+        f"emitted {file_count} price files, latest snapshot ({latest.height} rows), "
+        f"daily history ({history.height} rows) to {outdir}"
+    )
 
 
 if __name__ == "__main__":

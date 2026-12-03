@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { translateQuery } from "./alias";
+import type { Db } from "./db";
 import {
 	ATTRIBUTION,
 	cheapestBasket,
@@ -121,7 +122,7 @@ const FIND_NEARBY_STORES_DESCRIPTION = `List grocery premises (supermarkets, wet
 
 const PRICE_HISTORY_DESCRIPTION = `Show how one item's recorded price moved over recent days: per collection date, the number of premises reporting plus the minimum, maximum and average price, optionally scoped to one district or one premise. Note: only the ingested window of history is available (about 30 days). Item is a PriceCatcher item_code or free text (Bahasa Malaysia; common English terms auto-translated); ambiguous text returns needs_clarification. Data: KPDN/DOSM PriceCatcher (data.gov.my), CC BY 4.0.`;
 
-export function createServer(db: D1Database): McpServer {
+export function createServer(db: Db): McpServer {
 	const server = new McpServer({ name: "manamurah", version: "0.1.0" });
 
 	server.registerTool(

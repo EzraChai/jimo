@@ -9,7 +9,10 @@
 		"cf-typegen": "wrangler types"
 	},
 	"devDependencies": {
+		"@electric-sql/pglite": "^0.6.1",
+		"@electric-sql/pglite-socket": "^0.3.1",
 		"@types/node": "^26.6.11",
+		"@types/pg": "^8.23.1",
 		"typescript": "^5.5.2",
 		"vitest": "^5.1.2",
 		"wrangler": "^4.169.1"
@@ -17,6 +20,8 @@
 	"dependencies": {
 		"@modelcontextprotocol/server": "^2.4.0",
 		"agents": "^0.34.1",
+		"pg": "^8.16.3",
+		"pg-copy-streams": "^7.0.0",
 		"zod": "^4.6.7"
 	}
 }

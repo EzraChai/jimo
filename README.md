@@ -3,7 +3,7 @@
 A remote MCP server for Malaysian local grocery price discovery. Ask it where nearby premises (supermarkets, wet markets, sundry shops) recorded the lowest prices for your shopping list, using the KPDN/DOSM **PriceCatcher** government dataset.
 
 - **Endpoint**: `https://manamurah.wolfram-7b5.workers.dev/mcp` (Streamable HTTP, public)
-- **Stack**: Cloudflare Workers (stateless Agents SDK MCP handler) + D1 + Python/Polars ingestion in GitHub Actions
+- **Stack**: Cloudflare Workers (stateless Agents SDK MCP handler) + Supabase Postgres (via Hyperdrive) + Python/Polars ingestion in GitHub Actions
 
 ## Tools
 
@@ -43,27 +43,55 @@ Then ask, for example: *"Where is the cheapest place to buy rice, eggs, cooking 
 ## Development
 
 ```
-bun run dev          # local dev server on :8787 (uses local D1 state)
+bun run dev          # local dev server on :8787 (connects straight to Supabase)
 bun scripts/verify.mjs   # end-to-end MCP verification against the dev server
 bunx vitest run      # unit tests
 bunx wrangler deploy
 bunx wrangler types  # after changing bindings
 ```
 
+Without a Supabase project you can still run everything locally against PGlite
+(WASM Postgres) speaking the Postgres wire protocol:
+
+```
+bun scripts/local-db.mjs        # loads ingest/out into a local PGlite on :5433
+export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_DB="postgres://postgres:postgres@127.0.0.1:5433/postgres"
+bun run dev
+```
+
+### Supabase + Hyperdrive setup (one-time)
+
+The Worker reaches Supabase through a [Hyperdrive](https://developers.cloudflare.com/hyperdrive/) binding, which pools connections and caches queries. Use Supabase's **direct connection** string (`db.<ref>.supabase.co:5432`), not the pooled `pooler.supabase.com` one — Hyperdrive does the pooling:
+
+```
+bunx wrangler hyperdrive create manamurah-db --connection-string="postgres://postgres:PASS@db.<ref>.supabase.co:5432/postgres"
+# paste the returned id into wrangler.jsonc under "hyperdrive"
+```
+
+For `wrangler dev`, connect directly without Hyperdrive:
+
+```
+export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_DB="postgres://postgres:PASS@db.<ref>.supabase.co:5432/postgres"
+bun run dev
+```
+
+Import scripts and CI use the same connection string in `SUPABASE_DB_URL`
+(`bun scripts/import.mjs`, no local psql needed).
+
 ### Ingestion pipeline
 
 ```
-python ingest/ingest.py --days 90    # download + transform PriceCatcher window, emit SQL
+python ingest/ingest.py --days 90    # download + transform PriceCatcher window, emit SQL + TSV
 python ingest/geocode.py run         # Nominatim batch geocoding (resumable, cached)
 python ingest/geocode.py finalize    # emit premises coords, districts, geocode cache
-bunx wrangler d1 execute DB --local --file ingest/out/<file>.sql -y
+SUPABASE_DB_URL=postgres://... bun scripts/import.mjs
 ```
 
-Python dependencies: `pip install polars` (in `ingest/.venv`).
+Prices bulk-load via Postgres COPY (`003_prices_*.tsv`); the pipeline also emits two derived tables (`latest_prices` — newest price per premise+item for the ranking tools, and `price_history_daily` — daily per-item aggregates for `get_price_history`) because aggregating the raw history on small instances is too slow. Python dependencies: `pip install polars` (in `ingest/.venv`).
 
 ### Scheduled refresh
 
-`.github/workflows/refresh.yml` runs daily at 05:30 UTC (~13:30 MYT, after the 12:00 MYT PriceCatcher rewrite): re-ingests the last 3 days idempotently (delete window + re-insert), geocodes only new premises at Nominatim's 4 req/min recurring rate, and imports to remote D1. It requires repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+`.github/workflows/refresh.yml` runs daily at 05:30 UTC (~13:30 MYT, after the 12:00 MYT PriceCatcher rewrite): re-ingests the last 3 days idempotently (delete window + re-insert), geocodes only new premises at Nominatim's 4 req/min recurring rate, and imports to Supabase. It requires the repo secret `SUPABASE_DB_URL` (direct connection string).
 
 ## Known issues
 

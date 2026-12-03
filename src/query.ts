@@ -1,4 +1,5 @@
 import { translateQuery } from "./alias";
+import type { Db } from "./db";
 import { haversineKm, googleMapsUrl } from "./geo";
 import { rebrandNote } from "./rebrand";
 
@@ -62,7 +63,7 @@ export function tokenize(query: string): string[] {
 }
 
 export async function searchItems(
-	db: D1Database,
+	db: Db,
 	query: string,
 	limit: number,
 ): Promise<ItemRow[]> {
@@ -70,55 +71,47 @@ export async function searchItems(
 	if (tokens.length === 0) {
 		return [];
 	}
-	const conditions = tokens.map(() => "lower(item || ' ' || item_group || ' ' || item_category) LIKE ?").join(" AND ");
+	const conditions = tokens
+		.map((_, i) => `lower(item || ' ' || item_group || ' ' || item_category) LIKE $${i + 1}`)
+		.join(" AND ");
 	const params: (string | number)[] = tokens.map((t) => `%${t}%`);
 	params.push(limit);
-	const stmt = db
-		.prepare(
-			`SELECT item_code, item, unit, item_group, item_category
-			 FROM items
-			 WHERE ${conditions}
-			 ORDER BY length(item)
-			 LIMIT ?`,
-		)
-		.bind(...params);
-	return (await stmt.all<ItemRow>()).results ?? [];
+	return db.query<ItemRow>(
+		`SELECT item_code, item, unit, item_group, item_category
+		 FROM items
+		 WHERE ${conditions}
+		 ORDER BY length(item)
+		 LIMIT $${params.length}`,
+		params,
+	);
 }
 
-export async function resolveItem(db: D1Database, input: string): Promise<ItemResolution> {
+export async function resolveItem(db: Db, input: string): Promise<ItemResolution> {
 	const text = input.trim();
 	if (/^\d{1,5}$/.test(text)) {
 		const padded = text.padStart(5, "0");
 		const candidates = text === padded ? [text] : [text, padded];
 		for (const code of candidates) {
-			const row = await db
-				.prepare(
-					"SELECT item_code, item, unit, item_group, item_category FROM items WHERE item_code = ?1",
-				)
-				.bind(code)
-				.first<ItemRow>();
-			if (row) {
-				return { kind: "item", item: row };
+			const rows = await db.query<ItemRow>(
+				"SELECT item_code, item, unit, item_group, item_category FROM items WHERE item_code = $1",
+				[code],
+			);
+			if (rows.length > 0) {
+				return { kind: "item", item: rows[0] };
 			}
 		}
 	}
 	const termTokens = tokenize(text);
 	if (termTokens.length > 0) {
-		const conditions = termTokens
-			.map(() => "lower(item) LIKE ?")
-			.join(" AND ");
-		const matches = (
-			await db
-				.prepare(
-					`SELECT item_code, item, unit, item_group, item_category
-					 FROM items
-					 WHERE ${conditions}
-					 ORDER BY length(item)
-					 LIMIT 4`,
-				)
-				.bind(...termTokens.map((t) => `%${t}%`))
-				.all<ItemRow>()
-		).results ?? [];
+		const conditions = termTokens.map((_, i) => `lower(item) LIKE $${i + 1}`).join(" AND ");
+		const matches = await db.query<ItemRow>(
+			`SELECT item_code, item, unit, item_group, item_category
+			 FROM items
+			 WHERE ${conditions}
+			 ORDER BY length(item)
+			 LIMIT 4`,
+			termTokens.map((t) => `%${t}%`),
+		);
 		if (matches.length === 1) {
 			return { kind: "item", item: matches[0] };
 		}
@@ -148,8 +141,12 @@ export async function resolveItem(db: D1Database, input: string): Promise<ItemRe
 
 const COORD_PAIR_RE = /^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/;
 
+const GEOCODE_CACHE_UPSERT = `INSERT INTO geocode_cache (query, label, lat, lng)
+	VALUES ($1, $2, $3, $4)
+	ON CONFLICT (query) DO UPDATE SET label = excluded.label, lat = excluded.lat, lng = excluded.lng`;
+
 export async function resolveLocation(
-	db: D1Database,
+	db: Db,
 	input: { lat: number; lng: number } | string,
 ): Promise<LocationResolution> {
 	if (typeof input !== "string") {
@@ -166,14 +163,10 @@ export async function resolveLocation(
 		}
 	}
 
-	const districts = (
-		await db
-			.prepare(
-				`SELECT district, state, lat, lng FROM districts WHERE lower(district) = lower(?1) LIMIT 5`,
-			)
-			.bind(query)
-			.all<{ district: string; state: string; lat: number; lng: number }>()
-	).results ?? [];
+	const districts = await db.query<{ district: string; state: string; lat: number; lng: number }>(
+		`SELECT district, state, lat, lng FROM districts WHERE lower(district) = lower($1) LIMIT 5`,
+		[query],
+	);
 	if (districts.length === 1) {
 		const d = districts[0];
 		return { kind: "resolved", lat: d.lat, lng: d.lng, label: `${d.district}, ${d.state}` };
@@ -189,12 +182,12 @@ export async function resolveLocation(
 		};
 	}
 
-	const cached = await db
-		.prepare("SELECT label, lat, lng FROM geocode_cache WHERE query = ?1")
-		.bind(query)
-		.first<{ label: string; lat: number; lng: number }>();
-	if (cached) {
-		return { kind: "resolved", lat: cached.lat, lng: cached.lng, label: cached.label };
+	const cached = await db.query<{ label: string; lat: number; lng: number }>(
+		"SELECT label, lat, lng FROM geocode_cache WHERE query = $1",
+		[query],
+	);
+	if (cached.length > 0) {
+		return { kind: "resolved", lat: cached[0].lat, lng: cached[0].lng, label: cached[0].label };
 	}
 
 	let results: { lat: string; lon: string; display_name: string }[] = [];
@@ -219,12 +212,7 @@ export async function resolveLocation(
 		const lat = Number(top.lat);
 		const lng = Number(top.lon);
 		try {
-			await db
-				.prepare(
-					"INSERT OR REPLACE INTO geocode_cache (query, label, lat, lng) VALUES (?1, ?2, ?3, ?4)",
-				)
-				.bind(query, top.display_name, lat, lng)
-				.run();
+			await db.query(GEOCODE_CACHE_UPSERT, [query, top.display_name, lat, lng]);
 		} catch {
 			// geocode caching is best-effort; never fail a search on it
 		}
@@ -242,12 +230,7 @@ export async function resolveLocation(
 		if (ranked[0].importance - ranked[1].importance >= 0.5) {
 			const top = ranked[0];
 			try {
-				await db
-					.prepare(
-						"INSERT OR REPLACE INTO geocode_cache (query, label, lat, lng) VALUES (?1, ?2, ?3, ?4)",
-					)
-					.bind(query, top.label, top.lat, top.lng)
-					.run();
+				await db.query(GEOCODE_CACHE_UPSERT, [query, top.label, top.lat, top.lng]);
 			} catch {
 				// best-effort cache
 			}
@@ -279,17 +262,23 @@ interface NewestPriceRow {
 	location_precision: string | null;
 }
 
+/**
+ * Newest recorded price per (premise, item), joined with premise details.
+ * Reads the latest_prices snapshot (rebuilt by the import pipeline) instead
+ * of scanning the full price history: ranking never needs older rows, and a
+ * fresh DISTINCT ON over millions of rows is too slow on small databases.
+ */
 async function newestPrices(
-	db: D1Database,
+	db: Db,
 	itemCodes: string[],
 	origin: { lat: number; lng: number },
 	radiusKm: number | null,
 ): Promise<NewestPriceRow[]> {
-	const placeholders = itemCodes.map(() => "?").join(", ");
+	const placeholders = itemCodes.map((_, i) => `$${i + 1}`).join(", ");
 	const bboxClause =
 		radiusKm === null
 			? "AND p.lat IS NOT NULL"
-			: "AND p.lat IS NOT NULL AND p.lat >= ? AND p.lat <= ? AND p.lng >= ? AND p.lng <= ?";
+			: `AND p.lat IS NOT NULL AND p.lat >= $${itemCodes.length + 1} AND p.lat <= $${itemCodes.length + 2} AND p.lng >= $${itemCodes.length + 3} AND p.lng <= $${itemCodes.length + 4}`;
 	const params: (string | number)[] = [...itemCodes];
 	if (radiusKm !== null) {
 		const dLat = radiusKm / 111;
@@ -301,24 +290,14 @@ async function newestPrices(
 			origin.lng + dLng,
 		);
 	}
-	const stmt = db.prepare(
-		`SELECT n.item_code, n.premise_code, n.price, n.date,
+	return db.query<NewestPriceRow>(
+		`SELECT l.item_code, l.premise_code, l.price, l.date,
 				p.premise, p.address, p.premise_type, p.state, p.district, p.lat, p.lng, p.location_precision
-		 FROM (
-			 SELECT pr.premise_code, pr.item_code, pr.price, pr.date
-			 FROM prices pr
-			 JOIN (
-				 SELECT premise_code, item_code, MAX(date) AS max_date
-				 FROM prices
-				 WHERE item_code IN (${placeholders})
-				 GROUP BY premise_code, item_code
-			 ) m ON pr.premise_code = m.premise_code AND pr.item_code = m.item_code AND pr.date = m.max_date
-		 ) n
-		 JOIN premises p ON p.premise_code = n.premise_code
-		 WHERE 1=1 ${bboxClause}`,
+		 FROM latest_prices l
+		 JOIN premises p ON p.premise_code = l.premise_code
+		 WHERE l.item_code IN (${placeholders}) ${bboxClause}`,
+		params,
 	);
-	const bound = stmt.bind(...params);
-	return (await bound.all<NewestPriceRow>()).results ?? [];
 }
 
 export interface CheapestResult {
@@ -361,7 +340,7 @@ export function filterPriceOutliers<T extends { item_code: string; price: number
 }
 
 export async function findCheapest(
-	db: D1Database,
+	db: Db,
 	itemCode: string,
 	origin: { lat: number; lng: number },
 	radiusKm: number,
@@ -445,7 +424,7 @@ export interface BasketResult {
 }
 
 export async function cheapestBasket(
-	db: D1Database,
+	db: Db,
 	items: ItemRow[],
 	origin: { lat: number; lng: number },
 	radiusKm: number,
@@ -455,9 +434,7 @@ export async function cheapestBasket(
 	const itemCodes = items.map((i) => i.item_code);
 	const windowStart = new Date(Date.now() - windowDays * 86400000).toISOString().slice(0, 10);
 
-	const rows = filterPriceOutliers(
-		await newestPrices(db, itemCodes, origin, radiusKm),
-	).kept;
+	const rows = filterPriceOutliers(await newestPrices(db, itemCodes, origin, radiusKm)).kept;
 	let byPremise = groupBasket(rows, items, origin, windowStart, false).filter(
 		(r) => r.distance_km <= radiusKm + 0.05,
 	);
@@ -573,23 +550,19 @@ interface PremiseCoordRow {
 }
 
 export async function findNearbyStores(
-	db: D1Database,
+	db: Db,
 	origin: { lat: number; lng: number },
 	radiusKm: number,
 	limit: number,
 ): Promise<NearbyStoreResult[]> {
 	const dLat = radiusKm / 111;
 	const dLng = radiusKm / (111 * Math.cos((origin.lat * Math.PI) / 180));
-	const rows = (
-		await db
-			.prepare(
-				`SELECT premise_code, premise, address, premise_type, state, district, lat, lng, location_precision
-				 FROM premises
-				 WHERE lat IS NOT NULL AND lat >= ?1 AND lat <= ?2 AND lng >= ?3 AND lng <= ?4`,
-			)
-			.bind(origin.lat - dLat, origin.lat + dLat, origin.lng - dLng, origin.lng + dLng)
-			.all<PremiseCoordRow>()
-	).results ?? [];
+	const rows = await db.query<PremiseCoordRow>(
+		`SELECT premise_code, premise, address, premise_type, state, district, lat, lng, location_precision
+		 FROM premises
+		 WHERE lat IS NOT NULL AND lat >= $1 AND lat <= $2 AND lng >= $3 AND lng <= $4`,
+		[origin.lat - dLat, origin.lat + dLat, origin.lng - dLng, origin.lng + dLng],
+	);
 	const mapped = rows
 		.map((r) => toNearbyStore(r, origin, false))
 		.filter((r) => r.distance_km <= radiusKm + 0.05)
@@ -598,12 +571,10 @@ export async function findNearbyStores(
 	if (mapped.length > 0) {
 		return mapped;
 	}
-	const all = (await db
-		.prepare(
-			`SELECT premise_code, premise, address, premise_type, state, district, lat, lng, location_precision
-			 FROM premises WHERE lat IS NOT NULL`,
-		)
-		.all<PremiseCoordRow>()).results ?? [];
+	const all = await db.query<PremiseCoordRow>(
+		`SELECT premise_code, premise, address, premise_type, state, district, lat, lng, location_precision
+		 FROM premises WHERE lat IS NOT NULL`,
+	);
 	return all
 		.map((r) => toNearbyStore(r, origin, true))
 		.sort((a, b) => a.distance_km - b.distance_km)
@@ -641,24 +612,35 @@ export interface PriceHistoryPoint {
 }
 
 export async function getPriceHistory(
-	db: D1Database,
+	db: Db,
 	itemCode: string,
 	days: number,
 	district?: string,
 	premiseCode?: string,
 ): Promise<PriceHistoryPoint[]> {
 	const start = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
-	let sql = `SELECT date, COUNT(DISTINCT premise_code) AS premises, MIN(price) AS min_price, MAX(price) AS max_price, AVG(price) AS avg_price
-		FROM prices WHERE item_code = ?1 AND date >= ?2`;
+	// Default (unscoped) path reads the precomputed daily aggregates: a fresh
+	// aggregation over one item's raw rows is too slow on small instances.
+	if (!district && !premiseCode) {
+		return db.query<PriceHistoryPoint>(
+			`SELECT date, premises, min_price, max_price, avg_price
+			 FROM price_history_daily
+			 WHERE item_code = $1 AND date >= $2
+			 ORDER BY date`,
+			[itemCode, start],
+		);
+	}
+	let sql = `SELECT date, COUNT(DISTINCT premise_code)::int AS premises, MIN(price) AS min_price, MAX(price) AS max_price, AVG(price) AS avg_price
+		FROM prices WHERE item_code = $1 AND date >= $2`;
 	const params: (string | number)[] = [itemCode, start];
 	if (premiseCode) {
 		params.push(premiseCode);
-		sql += ` AND premise_code = ?${params.length}`;
+		sql += ` AND premise_code = $${params.length}`;
 	}
 	if (district) {
 		params.push(district);
-		sql += ` AND premise_code IN (SELECT premise_code FROM premises WHERE lower(district) = lower(?${params.length}))`;
+		sql += ` AND premise_code IN (SELECT premise_code FROM premises WHERE lower(district) = lower($${params.length}))`;
 	}
 	sql += " GROUP BY date ORDER BY date";
-	return (await db.prepare(sql).bind(...params).all<PriceHistoryPoint>()).results ?? [];
+	return db.query<PriceHistoryPoint>(sql, params);
 }

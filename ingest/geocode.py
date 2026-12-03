@@ -3,6 +3,7 @@ import csv
 import json
 import os
 import re
+import statistics
 import sys
 import time
 import urllib.error
@@ -13,6 +14,31 @@ NOMINATIM_SEARCH = "https://nominatim.openstreetmap.org/search"
 USER_AGENT = "ManaMurah/0.1 (hackathon local price discovery; one-time batch geocoding, results cached)"
 MAX_RETRIES = 5
 POSTCODE_RE = re.compile(r"\b\d{5}\b")
+PO_BOX_RE = re.compile(r"peti\s*surat|p\.?\s*o\.?\s*box", re.IGNORECASE)
+MAX_QUERY_LEN = 200
+MAX_POSTCODE_VARIANTS = 2
+
+# Tokens a Nominatim display_name must contain for a result to be accepted
+# for a premise in that state. Without this gate Nominatim happily matches
+# same-named streets/towns in a different region of Malaysia.
+STATE_TOKENS: dict[str, list[str]] = {
+	"Johor": ["johor"],
+	"Kedah": ["kedah"],
+	"Kelantan": ["kelantan"],
+	"Melaka": ["melaka", "malacca"],
+	"Negeri Sembilan": ["negeri sembilan"],
+	"Pahang": ["pahang"],
+	"Perak": ["perak"],
+	"Perlis": ["perlis"],
+	"Pulau Pinang": ["pulau pinang", "penang"],
+	"Sabah": ["sabah"],
+	"Sarawak": ["sarawak"],
+	"Selangor": ["selangor"],
+	"Terengganu": ["terengganu"],
+	"W.P. Kuala Lumpur": ["kuala lumpur"],
+	"W.P. Labuan": ["labuan"],
+	"W.P. Putrajaya": ["putrajaya"],
+}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_DATA = os.path.join(HERE, "data")
@@ -53,24 +79,55 @@ def save_caches(premise_path: str, query_path: str, premises: dict, queries: dic
     write_csv(query_path, ["query", "status", "lat", "lng", "label"], list(queries.values()))
 
 
-def query_variants(premise: dict[str, str]) -> list[str]:
-    address = (premise.get("address") or "").strip()
-    variants = []
-    if address and "unknown" not in address.lower():
-        variants.append(address)
-        for segment in address.split(","):
-            segment = segment.strip()
-            if POSTCODE_RE.search(segment) and segment != address:
-                variants.append(segment)
-                break
-    return variants
+def state_context(state: str) -> str:
+	return (state or "").replace("W.P. ", "").strip()
+
+
+def label_matches_state(label: str, state: str) -> bool:
+	tokens = STATE_TOKENS.get((state or "").strip())
+	if not tokens:
+		return True
+	low = label.lower()
+	return any(t in low for t in tokens)
+
+
+def query_variants(premise: dict[str, str]) -> list[tuple[str, str]]:
+	"""Ladder of (query, precision) variants.
+
+	Every query carries the premise's district/state as context so Nominatim
+	cannot resolve a same-named street or town in a different region, and
+	PO-box segments are never mistaken for postcodes (their 5-digit numbers
+	are PO box ids, which match Nominatim PO-box facilities elsewhere).
+	"""
+	address = (premise.get("address") or "").strip()
+	district = (premise.get("district") or "").strip()
+	context = ", ".join(p for p in (district, state_context(premise.get("state") or "")) if p)
+	variants: list[tuple[str, str]] = []
+	if address and "unknown" not in address.lower():
+		q = f"{address[:150]}, {context}" if context else address[:150]
+		variants.append((q[:MAX_QUERY_LEN], "premise"))
+	postcode_variants = 0
+	for segment in address.split(","):
+		segment = segment.strip()
+		if (
+			segment
+			and segment != address
+			and POSTCODE_RE.search(segment)
+			and not PO_BOX_RE.search(segment)
+		):
+			q = f"{segment}, {context}" if context else segment
+			variants.append((q[:MAX_QUERY_LEN], "postcode_approximate"))
+			postcode_variants += 1
+			if postcode_variants >= MAX_POSTCODE_VARIANTS:
+				break
+	return variants
 
 
 class TransientError(Exception):
 	pass
 
 
-def nominatim(query: str) -> dict | None:
+def nominatim(query: str, premise: dict[str, str]) -> dict | None:
 	params = urllib.parse.urlencode(
 		{"q": query, "format": "jsonv2", "limit": 1, "countrycodes": "my"}
 	)
@@ -85,18 +142,25 @@ def nominatim(query: str) -> dict | None:
 				if not results:
 					return None
 				top = results[0]
+				label = top.get("display_name", "")
+				if not label_matches_state(label, premise.get("state") or ""):
+					# same-named place in the wrong region; treat as a miss
+					# so the ladder falls through to the next variant
+					return None
 				return {
 					"lat": float(top["lat"]),
 					"lng": float(top["lon"]),
-					"label": top.get("display_name", ""),
+					"label": label,
 				}
 		except urllib.error.HTTPError as e:
-			time.sleep(60 * (attempt + 1))
-			continue
+			if e.code in (429, 503, 629):
+				time.sleep(60 * (attempt + 1))
+				continue
+			return None
 		except (urllib.error.URLError, TimeoutError, ValueError):
 			time.sleep(10 * (attempt + 1))
 			continue
-	raise TransientError(f"Nominatim unavailable for query: {query}")
+	raise TransientError(f"Nominatim unavailable for query: {query[:80]}")
 
 
 def run(args: argparse.Namespace) -> None:
@@ -115,13 +179,13 @@ def run(args: argparse.Namespace) -> None:
     for idx, premise in enumerate(pending, 1):
         code = premise["premise_code"]
         resolved = None
-        for variant in query_variants(premise):
+        for variant, precision in query_variants(premise):
             cached = query_cache.get(variant)
             if cached is None:
                 time.sleep(args.interval)
                 requests_made += 1
                 try:
-                    result = nominatim(variant)
+                    result = nominatim(variant, premise)
                 except TransientError as e:
                     save_caches(args.premise_cache, args.query_cache, premise_cache, query_cache)
                     print(f"transient Nominatim failure, stopping without caching: {e}", flush=True)
@@ -143,18 +207,18 @@ def run(args: argparse.Namespace) -> None:
                         "label": result["label"],
                     }
                 cached = query_cache[variant]
-            if cached["status"] == "ok":
-                resolved = cached
+            if cached and cached["status"] == "ok":
+                resolved = (cached, precision)
                 break
         if resolved:
-            precision = "premise" if resolved["query"] == (premise.get("address") or "").strip() else "postcode_approximate"
+            cached, precision = resolved
             premise_cache[code] = {
                 "premise_code": code,
                 "status": "ok",
                 "precision": precision,
-                "lat": resolved["lat"],
-                "lng": resolved["lng"],
-                "label": resolved["label"],
+                "lat": cached["lat"],
+                "lng": cached["lng"],
+                "label": cached["label"],
             }
         else:
             premise_cache[code] = {
@@ -191,10 +255,10 @@ def sql_str(value: str | None) -> str:
     return "'" + value.replace("'", "''") + "'"
 
 
-def write_statements(path: str, header: str, rows: list[str]) -> None:
+def write_statements(path: str, header: str, rows: list[str], suffix: str = "") -> None:
     with open(path, "w") as f:
         for i in range(0, len(rows), STATEMENT_ROWS):
-            f.write(header + "\nVALUES\n" + ",\n".join(rows[i : i + STATEMENT_ROWS]) + ";\n")
+            f.write(header + "\nVALUES\n" + ",\n".join(rows[i : i + STATEMENT_ROWS]) + suffix + ";\n")
 
 
 def finalize(args: argparse.Namespace) -> None:
@@ -206,16 +270,23 @@ def finalize(args: argparse.Namespace) -> None:
         if r["status"] == "ok" and r["lat"] and r["lng"]:
             coords[code] = (float(r["lat"]), float(r["lng"]))
 
-    centroid_sum: dict[tuple[str, str], list[float]] = {}
+    # district centroids from premise-level/postcode geocodes, using the
+    # median coordinate so a stray wrong geocode cannot drag the centroid
+    # hundreds of kilometres off (the mean did exactly that)
+    district_coords: dict[tuple[str, str], list[tuple[float, float]]] = {}
     for p in premises:
         c = coords.get(p["premise_code"])
         if c and p["district"] and p["state"]:
-            key = (p["district"], p["state"])
-            acc = centroid_sum.setdefault(key, [0.0, 0.0, 0])
-            acc[0] += c[0]
-            acc[1] += c[1]
-            acc[2] += 1
-    centroids = {k: (v[0] / v[2], v[1] / v[2], v[2]) for k, v in centroid_sum.items() if v[2] > 0}
+            district_coords.setdefault((p["district"], p["state"]), []).append(c)
+    centroids = {}
+    for key, cs in district_coords.items():
+        if not cs:
+            continue
+        centroids[key] = (
+            statistics.median(c[0] for c in cs),
+            statistics.median(c[1] for c in cs),
+            len(cs),
+        )
 
     district_counts: dict[tuple[str, str], int] = {}
     for p in premises:
@@ -248,8 +319,11 @@ def finalize(args: argparse.Namespace) -> None:
         )
     write_statements(
         os.path.join(args.outdir, "010_premises_coords.sql"),
-        "INSERT OR REPLACE INTO premises (premise_code, premise, address, premise_type, state, district, lat, lng, location_precision)",
+        "INSERT INTO premises (premise_code, premise, address, premise_type, state, district, lat, lng, location_precision)",
         premise_rows,
+        " ON CONFLICT (premise_code) DO UPDATE SET premise=excluded.premise, address=excluded.address, "
+        "premise_type=excluded.premise_type, state=excluded.state, district=excluded.district, "
+        "lat=excluded.lat, lng=excluded.lng, location_precision=excluded.location_precision",
     )
 
     district_rows = [
@@ -258,8 +332,10 @@ def finalize(args: argparse.Namespace) -> None:
     ]
     write_statements(
         os.path.join(args.outdir, "011_districts.sql"),
-        "INSERT OR REPLACE INTO districts (district, state, lat, lng, premise_count)",
+        "INSERT INTO districts (district, state, lat, lng, premise_count)",
         district_rows,
+        " ON CONFLICT (district, state) DO UPDATE SET lat=excluded.lat, lng=excluded.lng, "
+        "premise_count=excluded.premise_count",
     )
 
     geocache_rows = []
@@ -268,8 +344,9 @@ def finalize(args: argparse.Namespace) -> None:
             geocache_rows.append(f"({sql_str(r['query'])}, {sql_str(r['label'])}, {r['lat']}, {r['lng']})")
     write_statements(
         os.path.join(args.outdir, "012_geocache.sql"),
-        "INSERT OR REPLACE INTO geocode_cache (query, label, lat, lng)",
+        "INSERT INTO geocode_cache (query, label, lat, lng)",
         geocache_rows,
+        " ON CONFLICT (query) DO UPDATE SET label=excluded.label, lat=excluded.lat, lng=excluded.lng",
     )
 
     print(f"precision breakdown: {counts}")

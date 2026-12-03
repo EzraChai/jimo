@@ -34,15 +34,12 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
 
-      - name: Import SQL into remote D1
+      - run: bun install --frozen-lockfile
+
+      - name: Import SQL into Supabase
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          for f in ingest/out/*.sql; do
-            echo "importing $f"
-            bunx wrangler d1 execute DB --remote --file "$f" -y
-          done
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: bun scripts/import.mjs
 
       - name: Commit updated geocode cache
         run: |
