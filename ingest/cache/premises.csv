@@ -3668,3 +3668,266 @@ premise_code,status,precision,lat,lng,label
 18322,ok,postcode_approximate,2.9504702,101.7787585,"43650, Bandar Baru Bangi, Kajang Municipal Council, Hulu Langat, Selangor, Malaysia"
 18326,miss,,,,
 18327,miss,,,,
+18328,ok,premise,3.5598059,101.6569342,"Medan Selera Jalan Pahang, Jalan Merdeka, Kampung Kelapa, Kampung Sungai Damar, Kuala Kubu Bharu, Hulu Selangor, Selangor, 44000, Malaysia"
+18334,ok,postcode_approximate,2.0157409,103.0673402,"83700, Yong Peng, Batu Pahat, Johor, Malaysia"
+18335,ok,postcode_approximate,2.0157409,103.0673402,"83700, Yong Peng, Batu Pahat, Johor, Malaysia"
+18342,ok,postcode_approximate,3.4735655,102.3449252,"28400, Temerloh, Pahang, Malaysia"
+18347,ok,postcode_approximate,3.411293,101.1963884,"Jalan Kuala Selangor-Teluk Intan, Tanjong Karang, Kuala Selangor, Selangor, 45500, Malaysia"
+18348,ok,postcode_approximate,5.3484739,100.2377664,"11000, Pondok Upih, South-West, George Town, Penang, Malaysia"
+18349,ok,premise,5.3426425,100.4653736,"Dewan Gerakan Desa Wawasan Kampung Baru Alma, Jalan Mesra, Taman Saujana Permai, Alma, Bukit Mertajam, Central Seberang Perai District, Seberang Perai, Penang, 14000, Malaysia"
+18353,miss,,,,
+18396,miss,,,,
+18397,ok,postcode_approximate,5.3788557,100.5342656,"09000, Kulim, Kedah, Malaysia"
+18406,ok,postcode_approximate,2.8754752,112.0796992,"96400, Mukah, Mukah Division, Sarawak, Malaysia"
+18407,ok,postcode_approximate,2.8754752,112.0796992,"96400, Mukah, Mukah Division, Sarawak, Malaysia"
+18414,ok,premise,4.6086926,101.102201,"DBI Sports Complex, Lebuh Cecil Rae, Fair Park, Ipoh Garden, Ipoh, Kinta, Perak, 30350, Malaysia"
+18419,ok,postcode_approximate,4.3324001,101.1418776,"31900, Kampar, Perak, Malaysia"
+18425,ok,postcode_approximate,3.6900079,101.5234848,"Tanjong Malim, Kampung Lambak, Muallim, Perak, 35900, Malaysia"
+18429,ok,postcode_approximate,4.613229,101.1177231,"31400, Ipoh, Kinta, Perak, Malaysia"
+18445,ok,postcode_approximate,4.5974263,101.0847417,"30300, Jawa Village, Ipoh, Kinta, Perak, Malaysia"
+18455,ok,postcode_approximate,2.188111,103.1939286,"Paloh, Kluang, Johor, Malaysia"
+18457,ok,postcode_approximate,6.0104818,116.1273367,"88450, Kota Kinabalu, West Coast Division, Sabah, Malaysia"
+18465,ok,postcode_approximate,5.8301894,118.0930564,"90000, Sandakan District, Sandakan Division, Sabah, Malaysia"
+18469,ok,postcode_approximate,2.1323381,102.4413205,"Jalan Melaka - Muar, Merlimau, Jasin District, Malacca, 77300, Malaysia"
+18476,ok,postcode_approximate,5.0713785,100.3878377,"34250, Kerian, Perak, Malaysia"
+18478,miss,,,,
+18480,ok,postcode_approximate,3.243941,101.666462,"Selangor Cheshire Home, Jalan Besar Selayang Baru, Kampung Lembah Indah, Batu Caves, Selayang Municipal Council, Gombak, Selangor, 68100, Malaysia"
+18489,ok,postcode_approximate,3.0724218,101.5031772,"40000, Shah Alam, Petaling, Selangor, Malaysia"
+18491,miss,,,,
+18500,ok,postcode_approximate,5.4306632,101.1296386,"Gerik, Hulu Perak District, Perak, Malaysia"
+18547,ok,postcode_approximate,4.1967399,101.2586368,"Pejabat Hutan Daerah Perak Selatan, Jalan Raja, Tapah, Batang Padang, Perak, 35000, Malaysia"
+18548,ok,postcode_approximate,4.7886103,100.7209975,"Changkat Jering, Taiping, Larut, Matang and Selama, Perak, 34850, Malaysia"
+18565,ok,postcode_approximate,1.5048155,103.7157949,"81200, Johor Bahru, Johor, Malaysia"
+18566,ok,postcode_approximate,1.8082071,103.8896018,"81900, Kota Tinggi, Johor, Malaysia"
+18594,ok,postcode_approximate,3.0998343,101.6327919,"46100, Petaling Jaya, Petaling, Selangor, Malaysia"
+18597,ok,postcode_approximate,3.1539637,101.5893792,"47810, Kota Damansara, Petaling Jaya, Petaling, Selangor, Malaysia"
+18599,ok,postcode_approximate,3.1539637,101.5893792,"47810, Kota Damansara, Petaling Jaya, Petaling, Selangor, Malaysia"
+18607,ok,postcode_approximate,3.560362,101.6585312,"Hulu Selangor Municpal Council, Jalan Bukit Kerajaan, Kampung Kelapa, Kampung Sungai Damar, Kuala Kubu Bharu, Hulu Selangor, Selangor, 44000, Malaysia"
+18608,ok,postcode_approximate,3.560362,101.6585312,"Hulu Selangor Municpal Council, Jalan Bukit Kerajaan, Kampung Kelapa, Kampung Sungai Damar, Kuala Kubu Bharu, Hulu Selangor, Selangor, 44000, Malaysia"
+18609,ok,postcode_approximate,3.560362,101.6585312,"Hulu Selangor Municpal Council, Jalan Bukit Kerajaan, Kampung Kelapa, Kampung Sungai Damar, Kuala Kubu Bharu, Hulu Selangor, Selangor, 44000, Malaysia"
+18614,miss,,,,
+18619,miss,,,,
+18624,miss,,,,
+18628,miss,,,,
+18633,miss,,,,
+18634,miss,,,,
+18647,miss,,,,
+18652,miss,,,,
+18653,ok,postcode_approximate,3.2018234,101.6710223,"Batu, Kuala Lumpur, 51200, Malaysia"
+18654,miss,,,,
+18658,ok,postcode_approximate,3.0998343,101.6327919,"46100, Petaling Jaya, Petaling, Selangor, Malaysia"
+18668,miss,,,,
+18672,miss,,,,
+18678,ok,postcode_approximate,3.243941,101.666462,"Selangor Cheshire Home, Jalan Besar Selayang Baru, Kampung Lembah Indah, Batu Caves, Selayang Municipal Council, Gombak, Selangor, 68100, Malaysia"
+18679,ok,postcode_approximate,3.243941,101.666462,"Selangor Cheshire Home, Jalan Besar Selayang Baru, Kampung Lembah Indah, Batu Caves, Selayang Municipal Council, Gombak, Selangor, 68100, Malaysia"
+18683,ok,postcode_approximate,3.243941,101.666462,"Selangor Cheshire Home, Jalan Besar Selayang Baru, Kampung Lembah Indah, Batu Caves, Selayang Municipal Council, Gombak, Selangor, 68100, Malaysia"
+18706,ok,premise,2.4262194,101.9310547,"Pasar Awam Pasir Panjang, Jalan Kampung Teluk, Pasir Panjang, Port Dickson, Negeri Sembilan, 71250, Malaysia"
+18707,ok,premise,2.5187862,102.1573644,"Pasar Awam Kota, Jalan Seremban-Tampin, Kampung Jawa, Kota, Rembau, Negeri Sembilan, 71350, Malaysia"
+18709,miss,,,,
+18717,miss,,,,
+18719,miss,,,,
+20691,miss,,,,
+20692,miss,,,,
+20702,miss,,,,
+20705,ok,premise,4.4929708,101.1528696,"Surau RTC Perak, KM 16, Gopeng Road, Kg. Baru Simpang Pulai, Kampung Kepayang, Kinta, Perak, 31300, Malaysia"
+20712,miss,,,,
+20713,miss,,,,
+20718,miss,,,,
+20722,miss,,,,
+20724,miss,,,,
+20725,miss,,,,
+20734,miss,,,,
+20738,ok,postcode_approximate,3.5074354,101.9216407,"28700, Bentong, Pahang, Malaysia"
+20744,ok,postcode_approximate,3.616861,102.7348725,"26500, Maran, Pahang, Malaysia"
+20746,miss,,,,
+20760,miss,,,,
+20768,miss,,,,
+20777,miss,,,,
+20779,miss,,,,
+20780,ok,premise,1.8380321,103.3285967,"Kedai Runcit Nashi, No 2, Jalan Berlian 1, Taman Renggam Jaya, Simpang Renggam, Kluang, Johor, 86200, Malaysia"
+20781,miss,,,,
+20792,miss,,,,
+20797,ok,postcode_approximate,3.0451874,101.5267232,"40300, Shah Alam, Petaling, Selangor, Malaysia"
+20805,miss,,,,
+20807,ok,postcode_approximate,2.8550301,101.6458563,"Jalan Selangor Dredging, Kampung Selangor Dredging, Dengkil, Sepang, Selangor, 43800, Malaysia"
+20810,miss,,,,
+20812,miss,,,,
+20821,miss,,,,
+20827,miss,,,,
+20828,miss,,,,
+20834,miss,,,,
+20841,miss,,,,
+20854,ok,premise,5.3310073,103.1377714,"Paya Bunga Plaza, Jalan Tok Lam, Batu Buruk, Kuala Terengganu, Terengganu, 20100, Malaysia"
+20857,ok,premise,5.996822,102.4037088,"Universiti Malaysia Kelantan Kampus Bachok, Jalan Denai 1, Taman Denai Melawi, Kampung Rekang, Jelawat, Bachok, Kelantan, 16300, Malaysia"
+20864,miss,,,,
+20886,miss,,,,
+20896,miss,,,,
+20904,miss,,,,
+20905,miss,,,,
+20908,miss,,,,
+20911,miss,,,,
+20915,ok,postcode_approximate,1.4581986,103.7649059,"Johor Bahru, Johor, 80730, Malaysia"
+20937,ok,postcode_approximate,1.8082071,103.8896018,"81900, Kota Tinggi, Johor, Malaysia"
+20954,miss,,,,
+20956,miss,,,,
+20965,miss,,,,
+20972,miss,,,,
+20977,miss,,,,
+20986,miss,,,,
+20987,miss,,,,
+20988,miss,,,,
+21010,miss,,,,
+21016,miss,,,,
+21023,miss,,,,
+21058,miss,,,,
+21066,miss,,,,
+21072,miss,,,,
+21091,miss,,,,
+21094,miss,,,,
+21097,ok,postcode_approximate,6.0051608,100.4854206,"06700, Pendang, Kedah, Malaysia"
+21102,miss,,,,
+21169,miss,,,,
+21170,miss,,,,
+21172,miss,,,,
+21176,miss,,,,
+21177,miss,,,,
+21180,miss,,,,
+21182,ok,postcode_approximate,1.4824109,103.9070509,"Johor Circuit, Jalan Litar, Masai, Johor Bahru, Johor, 81750, Malaysia"
+21191,miss,,,,
+21194,miss,,,,
+21195,ok,premise,1.4557109,110.4241399,"Institut Tadbiran Awam Negara (INTAN) Kampus Wilayah Sarawak, Kuching / Samarahan / Asajaya Expressway, Kampung Mangka, Kota Samarahan, Samarahan, Samarahan Division, Sarawak, 94300, Malaysia"
+21202,miss,,,,
+21207,miss,,,,
+21210,ok,postcode_approximate,3.243941,101.666462,"Selangor Cheshire Home, Jalan Besar Selayang Baru, Kampung Lembah Indah, Batu Caves, Selayang Municipal Council, Gombak, Selangor, 68100, Malaysia"
+21220,miss,,,,
+21225,ok,premise,6.4957848,116.7683526,"Taman Kota Marudu, Kota Marudu, Kudat Division, Sabah, 89108, Malaysia"
+21233,miss,,,,
+21264,ok,postcode_approximate,3.2330444,101.7145742,"Gombak, Selayang Municipal Council, Gombak, Selangor, 65100, Malaysia"
+21285,ok,postcode_approximate,3.560362,101.6585312,"Hulu Selangor Municpal Council, Jalan Bukit Kerajaan, Kampung Kelapa, Kampung Sungai Damar, Kuala Kubu Bharu, Hulu Selangor, Selangor, 44000, Malaysia"
+21290,miss,,,,
+21302,ok,postcode_approximate,3.0551266,101.5136636,"40200, Shah Alam, Petaling, Selangor, Malaysia"
+21304,ok,postcode_approximate,3.0451874,101.5267232,"40300, Shah Alam, Petaling, Selangor, Malaysia"
+21306,ok,postcode_approximate,3.0724218,101.5031772,"40000, Shah Alam, Petaling, Selangor, Malaysia"
+21307,ok,postcode_approximate,3.0551266,101.5136636,"40200, Shah Alam, Petaling, Selangor, Malaysia"
+21314,ok,postcode_approximate,3.3314558,101.2513058,"Kuala Selangor, Selangor, 45000, Malaysia"
+21315,ok,postcode_approximate,3.3314558,101.2513058,"Kuala Selangor, Selangor, 45000, Malaysia"
+21316,ok,postcode_approximate,3.3314558,101.2513058,"Kuala Selangor, Selangor, 45000, Malaysia"
+21317,ok,postcode_approximate,3.3314558,101.2513058,"Kuala Selangor, Selangor, 45000, Malaysia"
+21321,ok,postcode_approximate,3.411293,101.1963884,"Jalan Kuala Selangor-Teluk Intan, Tanjong Karang, Kuala Selangor, Selangor, 45500, Malaysia"
+21328,ok,premise,3.0481164,101.7383452,"30, Jalan Damai Impian 6, Taman Damai Impian, Bandar Damai Perdana, Cheras, Kajang Municipal Council, Hulu Langat, Selangor, 56000, Malaysia"
+21335,ok,premise,3.049836,101.4910095,"AQILAH KHAYLA RESOURCES, LOT 621, Jalan Mat Raji, Padang Jawa, Section 17, Shah Alam, Petaling, Selangor, 40200, Malaysia"
+21337,ok,postcode_approximate,3.0724218,101.5031772,"40000, Shah Alam, Petaling, Selangor, Malaysia"
+21361,miss,,,,
+21366,miss,,,,
+21383,miss,,,,
+21386,miss,,,,
+21388,miss,,,,
+21420,miss,,,,
+21426,miss,,,,
+21434,miss,,,,
+21440,miss,,,,
+21453,miss,,,,
+21455,miss,,,,
+21456,miss,,,,
+21487,miss,,,,
+21488,miss,,,,
+21489,miss,,,,
+21495,miss,,,,
+21506,miss,,,,
+21520,ok,postcode_approximate,2.1942647,102.2486651,"Malacca City, Central Malacca, Malacca, 75100, Malaysia"
+21524,ok,postcode_approximate,2.2430806,102.2730827,"Jalan Bukit Melaka 1/4, Taman Kerjasama, Bukit Beruang, Kampung Bukit Beruang Jaya, Ayer Keroh, Hang Tuah Jaya Municipal Council, Central Malacca, Malacca, 75460, Malaysia"
+21557,miss,,,,
+21558,miss,,,,
+21561,miss,,,,
+21563,miss,,,,
+21564,miss,,,,
+21566,miss,,,,
+21567,miss,,,,
+21582,miss,,,,
+21586,miss,,,,
+21588,miss,,,,
+21598,miss,,,,
+21600,miss,,,,
+21604,ok,postcode_approximate,3.0788654,101.7032388,"Kuala Lumpur–Seremban Expressway, Bandar Tun Razak, Salak South, Kuala Lumpur, 56000, Malaysia"
+21608,ok,postcode_approximate,3.0797736,101.7032383,"Kuala Lumpur–Seremban Expressway, Desa Petaling, Bandar Tun Razak, Salak South, Kuala Lumpur, 56000, Malaysia"
+21610,ok,premise,3.1336288,101.7186321,"Wisma Indah, Jalan Tun Razak, Maluri, Cheras, Kuala Lumpur, 55720, Malaysia"
+21612,ok,postcode_approximate,3.0788654,101.7032388,"Kuala Lumpur–Seremban Expressway, Bandar Tun Razak, Salak South, Kuala Lumpur, 56000, Malaysia"
+21613,miss,,,,
+21614,miss,,,,
+21615,ok,postcode_approximate,3.0752443,101.7025968,"Kuala Lumpur–Seremban Expressway, Taman Castlefield, Bandar Tun Razak, Sri Petaling, Kuala Lumpur, 57000, Malaysia"
+21627,ok,postcode_approximate,3.0788654,101.7032388,"Kuala Lumpur–Seremban Expressway, Bandar Tun Razak, Salak South, Kuala Lumpur, 56000, Malaysia"
+21632,ok,premise,6.0817659,102.2865988,"Ingter Trading, Lot 2342 A. B, C & D, Jalan Tok Kenali, Taman Pemuda Sentosa, Kampung Wakaf Stan, Kota Bharu, Kelantan, 16150, Malaysia"
+21655,ok,postcode_approximate,3.101597,101.6688966,"Pantai Dalam, Kuala Lumpur, 58000, Malaysia"
+21660,miss,,,,
+21662,ok,postcode_approximate,3.101597,101.6688966,"Pantai Dalam, Kuala Lumpur, 58000, Malaysia"
+21704,miss,,,,
+21707,ok,postcode_approximate,3.1772371,101.7017532,"Fa-Yi Chong-De Kuala Lumpur Center, Persiaran Titiwangsa 3, Sentul, Kuala Lumpur, 50586, Malaysia"
+21709,miss,,,,
+21715,miss,,,,
+21724,miss,,,,
+21742,miss,,,,
+21757,miss,,,,
+21762,miss,,,,
+21768,miss,,,,
+21790,ok,premise,6.0986855,102.2303255,"Kampung Burger Pintu Geng, S/64 Lot 494-A, Kampung Pintu Geng, Jalan Pintu Geng, Kampung Pintu Geng, Kampung Padang Enggang, Kota Bharu, Kelantan, 15100, Malaysia"
+21813,miss,,,,
+21816,miss,,,,
+21821,miss,,,,
+21822,miss,,,,
+21824,ok,premise,5.8304015,102.5516948,"i-MITS, 9, Jalan Seberang Jertih Ke Sempadan Kelantan, Kampung Kuala Besut, Kuala Besut, Besut, Terengganu, 22300, Malaysia"
+21825,miss,,,,
+21827,miss,,,,
+21829,miss,,,,
+21837,miss,,,,
+21842,miss,,,,
+21851,miss,,,,
+21854,miss,,,,
+21855,miss,,,,
+21895,miss,,,,
+21896,miss,,,,
+21900,miss,,,,
+21901,miss,,,,
+21907,miss,,,,
+21911,miss,,,,
+21926,miss,,,,
+21928,miss,,,,
+21932,miss,,,,
+21933,miss,,,,
+21944,miss,,,,
+21948,miss,,,,
+21951,miss,,,,
+21955,miss,,,,
+21956,miss,,,,
+21957,ok,premise,1.5201664,103.8937036,"MRSM Johor Bahru, Jalan Alam Sitrin 16, Citrine Residenz, Bandar Seri Alam, Pasir Gudang, Johor Bahru, Johor, 81750, Malaysia"
+21958,miss,,,,
+21959,miss,,,,
+21960,miss,,,,
+21961,miss,,,,
+21962,miss,,,,
+21963,miss,,,,
+21964,miss,,,,
+21973,miss,,,,
+21986,miss,,,,
+22004,miss,,,,
+22010,miss,,,,
+22019,miss,,,,
+22022,miss,,,,
+22027,miss,,,,
+22028,miss,,,,
+22030,miss,,,,
+22031,ok,premise,5.3506054,100.4733539,"Asa No Hikari Bakery, 2830, Jalan Kampung Baru, Taman Tampoi Baru, Alma, Bukit Mertajam, Central Seberang Perai District, Seberang Perai, Penang, 14000, Malaysia"
+22036,miss,,,,
+22038,miss,,,,
+22044,ok,premise,5.5029612,100.4293267,"Mannish Family No 1, Jalan Datuk Haji Ahmad Badawi, Bertam, Kepala Batas, North Seberang Perai District, Seberang Perai, Penang, 13200, Malaysia"
+22066,miss,,,,
+22130,miss,,,,
+22131,ok,premise,5.9447339,116.6587841,"SMK Kundasang Ranau, Sabah, Jalan Kundasang-Ranau, Pekan Ranau, Kampung Kimolohing, Kibbas, Ranau, West Coast Division, Sabah, 89300, Malaysia"
+22143,miss,,,,
+22154,miss,,,,
+22160,ok,premise,2.4262194,101.9310547,"Pasar Awam Pasir Panjang, Jalan Kampung Teluk, Pasir Panjang, Port Dickson, Negeri Sembilan, 71250, Malaysia"
+22161,ok,premise,2.9419363,102.0708508,"Pasar Awam Kuala Klawang, Taman Jelebu 1, Kampung Larong Hilir, Kuala Klawang, Jelebu, Negeri Sembilan, 71600, Malaysia"
+22166,miss,,,,
+22171,miss,,,,
+22179,miss,,,,
+22183,miss,,,,
+22284,miss,,,,

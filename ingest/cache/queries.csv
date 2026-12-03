@@ -4664,15 +4664,15 @@ LOT 18108,miss,,,,,
 "PT No. 25581, 3, Jalan Sungai Manik, 36000 Teluk Intan, Perak,Taman Melor,, Hilir Perak, Perak",miss,,,,,
 "PT No. 25581, Hilir Perak, Perak",miss,,,,,
 "36000 Teluk Intan, Hilir Perak, Perak",ok,4.0222377,101.0189837,"Jalan SKOMK, Bandar Lama, Teluk Intan, Hilir Perak, Perak, 36000, Malaysia",,
-"JALAN CHERAS,CHERAS,, Hulu Langat, Selangor",ok,3.0282002,101.7712266,"Jalan Cheras, Taman Koperasi Cuepacs, Kampung Bukit Dukung, Cheras, Kajang Municipal Council, Hulu Langat, Selangor, 43200, Malaysia",,
+"JALAN CHERAS,CHERAS,, Hulu Langat, Selangor",ok,3.0700991,101.7690271,"Jalan Cheras, Taman Mas 1, Cheras, Kajang Municipal Council, Hulu Langat, Selangor, 43100, Malaysia",highway,secondary
 "PT 27607, JALAN PUTRA RAUB,PUSAT PERNIAGAAN PUTRA RAUB, 27600 RAUB, PAHANG.,, Raub, Pahang",miss,,,,,
 "PT 27607, Raub, Pahang",miss,,,,,
 "27600 RAUB, Raub, Pahang",ok,3.8423441,101.8779312,"27600, Raub, Pahang, Malaysia",,
-"NO 14 - 15, TAMAN BANDAR PERMAI,26500 MARAN, PAHANG DARUL MAKMUR,, Maran, Pahang",ok,3.5825566,102.7786709,"Jalan Taman Tasik Maran, Taman Bandar Baru Permai, Maran, Pahang, 26500, Malaysia",,
-"NO. 16, JALAN MAKMUR 9,MUADZAM SHAH,, Rompin, Pahang",ok,3.0669352,103.0721285,"Jalan Makmur 9, Bandar Muadzam Shah, Rompin, Pahang, Malaysia",,
-"NO 1, JALAN UNIVERSITI,TAMAN UNIVERSITI,, Batu Pahat, Johor",ok,1.8513904,103.0757724,"Jalan Universiti 6, Taman Universiti, Kampung Parit Bengkok, Batu Pahat, Johor, 86400, Malaysia",,
+"NO 14 - 15, TAMAN BANDAR PERMAI,26500 MARAN, PAHANG DARUL MAKMUR,, Maran, Pahang",ok,3.5825566,102.7786709,"Jalan Taman Tasik Maran, Taman Bandar Baru Permai, Maran, Pahang, 26500, Malaysia",highway,unclassified
+"NO. 16, JALAN MAKMUR 9,MUADZAM SHAH,, Rompin, Pahang",ok,3.0669352,103.0721285,"Jalan Makmur 9, Bandar Muadzam Shah, Rompin, Pahang, Malaysia",highway,unclassified
+"NO 1, JALAN UNIVERSITI,TAMAN UNIVERSITI,, Batu Pahat, Johor",ok,1.85112,103.0749387,"Jalan Universiti 2, Taman Universiti, Kampung Parit Bengkok, Batu Pahat, Johor, 86400, Malaysia",highway,unclassified
 "LOT 1209,JALAN AIR HITAM,, Kluang, Johor",miss,,,,,
-"19,JALAN KIJANG,, Kluang, Johor",ok,1.8213249,103.3154227,"Jalan Kijang, Simpang Renggam, Kluang, Johor, 86200, Malaysia",,
+"19,JALAN KIJANG,, Kluang, Johor",ok,1.8213249,103.3154227,"Jalan Kijang, Simpang Renggam, Kluang, Johor, 86200, Malaysia",highway,residential
 "P5-01, SHAFTBURY SQUARE,PERSIARAN MULTIMEDIA, CYBER 6,63000 CYBERJAYA, SELANGOR, Cyberjaya, Putrajaya",miss,,,,,
 "63000 CYBERJAYA, Cyberjaya, Putrajaya",ok,2.9411353,101.6538643,"Putrajaya, Putrajaya Link, Cyber 3, Cyberjaya, Sepang, Selangor, 63200, Malaysia",,
 "PTD 14738, PUSAT KOMERSIL GAMBIR, JALAN GAMBIR 2,BANDAR BARU BUKIT GAMBIR,, Tangkak, Johor",miss,,,,,
@@ -4686,21 +4686,21 @@ LOT 18108,miss,,,,,
 "A-G-10, CYBER SQUARE,JALAN TEKNOKRAT 6,63000, CYBERJAYA, SELANGOR., Cyberjaya, Putrajaya",miss,,,,,
 "NO 4117 (GROUND FLOOR) JALAN PERISAI 1,JALAN DATO MOHD ALI,BANDAR BARU, 86900 ENDAU, Mersing, Johor",miss,,,,,
 "NO 135-1 - 135-5 JALAN ANGGERIK 2/1,TAMAN ANGGERIK,81440 BANDAR TENGGARA, Kota Tinggi, Johor",miss,,,,,
-"NO 14,JALAN BETONG,PENGKALAN HULU, Hulu Perak, Perak",ok,5.7132276,101.0037307,"Jalan Betong, Taman Bersatu, Taman Seroja, Pengkalan Hulu, Hulu Perak District, Perak, 33100, Malaysia",,
-"NO. 8-9,,JALAN BAHAGIA 7,, Temerloh, Pahang",ok,3.4514391,102.4104469,"Jalan Bahagia 7, Taman Permai Indah, Temerloh, Pahang, 28000, Malaysia",,
-"NO 3,TAMAN JAYA,, Jerantut, Pahang",ok,3.9564194,102.3616962,"Taman Embun Jaya, Jerantut, Pahang, Malaysia",,
-"NO. 3 (G),,JALAN HAJI KASSIM,,, Temerloh, Pahang",ok,3.4839175,102.3474215,"Jalan Haji Kassim, Kampung Suria Mentakab, Mentakab, Temerloh, Pahang, 28400, Malaysia",,
+"NO 14,JALAN BETONG,PENGKALAN HULU, Hulu Perak, Perak",ok,5.7132276,101.0037307,"Jalan Betong, Taman Bersatu, Taman Seroja, Pengkalan Hulu, Hulu Perak District, Perak, 33100, Malaysia",highway,trunk
+"NO. 8-9,,JALAN BAHAGIA 7,, Temerloh, Pahang",ok,3.4514391,102.4104469,"Jalan Bahagia 7, Taman Permai Indah, Temerloh, Pahang, 28000, Malaysia",highway,unclassified
+"NO 3,TAMAN JAYA,, Jerantut, Pahang",ok,3.9564194,102.3616962,"Taman Embun Jaya, Jerantut, Pahang, Malaysia",place,neighbourhood
+"NO. 3 (G),,JALAN HAJI KASSIM,,, Temerloh, Pahang",ok,3.4839175,102.3474215,"Jalan Haji Kassim, Kampung Suria Mentakab, Mentakab, Temerloh, Pahang, 28400, Malaysia",highway,unclassified
 "NO. P14 A GF,TAMAN GEMILANG,, Bentong, Pahang",miss,,,,,
 "GF NO 1 & 2,LORONG MAJU INDAH 1,, Raub, Pahang",miss,,,,,
-"80D,JALAN PERAK,, Timur Laut, Pulau Pinang",ok,5.4038015,100.3154811,"Perak Road, West Jelutong, Pinang River, Central George Town, North-East, George Town, Penang, 10460, Malaysia",,
-"NO 31,JALAN BESAR,, Jerantut, Pahang",ok,3.9351894,102.3589957,"Jalan Besar, Jerantut, Jan River New Village, Jerantut, Pahang, Malaysia",,
-"LOT 14,,JALAN TEMIN,,, Jerantut, Pahang",ok,3.8826838,102.3855399,"Jalan Temerloh - Jerantut, Jerantut, Kampung Temin, Kampung Simpang Tebing Tinggi, Jerantut, Pahang, Malaysia",,
-"NO.33,,JALAN BESAR,,, Jerantut, Pahang",ok,3.9350822,102.3589122,"Jalan Besar, Jerantut, Jan River New Village, Jerantut, Pahang, Malaysia",,
+"80D,JALAN PERAK,, Timur Laut, Pulau Pinang",ok,5.4038015,100.3154811,"Perak Road, West Jelutong, Pinang River, Central George Town, North-East, George Town, Penang, 10460, Malaysia",highway,secondary
+"NO 31,JALAN BESAR,, Jerantut, Pahang",ok,3.9351894,102.3589957,"Jalan Besar, Jerantut, Jan River New Village, Jerantut, Pahang, Malaysia",highway,tertiary
+"LOT 14,,JALAN TEMIN,,, Jerantut, Pahang",ok,3.8826838,102.3855399,"Jalan Temerloh - Jerantut, Jerantut, Kampung Temin, Kampung Simpang Tebing Tinggi, Jerantut, Pahang, Malaysia",highway,primary
+"NO.33,,JALAN BESAR,,, Jerantut, Pahang",ok,3.9351894,102.3589957,"Jalan Besar, Jerantut, Jan River New Village, Jerantut, Pahang, Malaysia",highway,tertiary
 "NO. S-12 (G),,TAMAN INTAN,,, Jerantut, Pahang",miss,,,,,
 "PT 14660-14664,TAMAN TAPAI INDAH,, Marang, Terengganu",miss,,,,,
 "PT 14660-14664, Marang, Terengganu",miss,,,,,
 "NO.3,BANGUNAN MARA,, Marang, Terengganu",miss,,,,,
-"NO. 42 & 43 (G),,TAMAN WAWASAN,, Raub, Pahang",ok,3.7668836,101.8518609,"Taman Wawasan, Raub, Pahang, Malaysia",,
+"NO. 42 & 43 (G),,TAMAN WAWASAN,, Raub, Pahang",ok,3.7668836,101.8518609,"Taman Wawasan, Raub, Pahang, Malaysia",place,neighbourhood
 "PT-15977, LOT 734 (GM8861),KAMPUNG JAYA MUKIM,CHUKAI, Kemaman, Terengganu",miss,,,,,
 "PT-15977, Kemaman, Terengganu",miss,,,,,
 "PT-12756,RUMAH KEDAI KG. JAYA BATU 2,JALAN AIR PUTIH, Kemaman, Terengganu",miss,,,,,
@@ -4711,17 +4711,17 @@ LOT 18108,miss,,,,,
 "NO. 9, PTD 13414, JALAN SERI SEMERAH 1,TAMAN SERI SEMERAH,, Pontian, Johor",miss,,,,,
 "PTD 13414, Pontian, Johor",miss,,,,,
 "NO. 1032, JALAN DATO MOHD ALI,ENDAU,, Mersing, Johor",miss,,,,,
-"NO. 67 & 69, JALAN WAWASAN 1,TAMAN WAWASAN,, Mersing, Johor",ok,2.417255,103.8394744,"Jalan Wawasan 1, Taman Wawasan, Mersing, Johor, 86807, Malaysia",,
+"NO. 67 & 69, JALAN WAWASAN 1,TAMAN WAWASAN,, Mersing, Johor",ok,2.4178114,103.8387872,"Jalan Wawasan 1, Taman Wawasan, Mersing, Johor, 86807, Malaysia",highway,residential
 "TAMAN POKOK SENA,KEPALA BATAS,, Seberang Perai Utara, Pulau Pinang",miss,,,,,
 "LOT 7 & 8,,BLOK D,,, Tambunan, Sabah",miss,,,,,
-"378B,JALAN SULTAN OMAR,, Kuala Terengganu, Terengganu",ok,5.3291289,103.1414194,"Jalan Sultan Omar, Kampung Ladang, Batu Buruk, Kuala Terengganu, Terengganu, 20300, Malaysia",,
-"NO. 25C,,JALAN BESAR,,, Batang Padang, Perak",ok,4.1946975,101.2621105,"Jalan Besar, Taman Sri Tapah, Tapah, Batang Padang, Perak, 35000, Malaysia",,
+"378B,JALAN SULTAN OMAR,, Kuala Terengganu, Terengganu",ok,5.3291289,103.1414194,"Jalan Sultan Omar, Kampung Ladang, Batu Buruk, Kuala Terengganu, Terengganu, 20300, Malaysia",highway,unclassified
+"NO. 25C,,JALAN BESAR,,, Batang Padang, Perak",ok,4.1946975,101.2621105,"Jalan Besar, Taman Sri Tapah, Tapah, Batang Padang, Perak, 35000, Malaysia",highway,trunk
 "PT 10002, PERSIARAN LAMAN FIRDAUS,BANDAR BARU KUALA KRAI,, Kuala Krai, Kelantan",miss,,,,,
 "PT 10002, Kuala Krai, Kelantan",miss,,,,,
 "LOT 22051,JALAN TAMAN SEMARAK,, Kuala Nerus, Terengganu",miss,,,,,
 "LOT 22051, Kuala Nerus, Terengganu",ok,5.3499895,103.1007274,"Karya Idaman, Lot CG 37770 Rimba Square, Jalan Gong Pak Damai, Taman Desa Tanjung Permai, Kampung Batu Enam, Kuala Terengganu, Kuala Nerus, Terengganu, 21300, Malaysia",,
 "NO. 8 & 9  JALAN MEGA 1,TAMAN MEGA,, Segamat, Johor",miss,,,,,
-"LOT 425,,JALAN MASJID BARU,,, Lawas, Sarawak",ok,4.8607357,115.4044979,"Jalan Masjid Baru, Lawas Garden, Lawas, Limbang Division, Sarawak, 98857, Malaysia",,
+"LOT 425,,JALAN MASJID BARU,,, Lawas, Sarawak",ok,4.8607357,115.4044979,"Jalan Masjid Baru, Lawas Garden, Lawas, Limbang Division, Sarawak, 98857, Malaysia",highway,residential
 "LOT 25-32,,BLOK E,, Kota Belud, Sabah",miss,,,,,
 "LOT 2,BLOK C,, Sandakan, Sabah",miss,,,,,
 "NO 111,JALAN BESAR,73000 TAMPIN, NEGERI SEMBILAN., Tampin, Negeri Sembilan",ok,2.4668567,102.2314393,"Jalan Besar, Tampin, Negeri Sembilan, 73000, Malaysia",highway,tertiary
@@ -5418,3 +5418,274 @@ LOT 18108,miss,,,,,
 "JALAN 1/1,SEKSYEN 1,43650 BANDAR BARU BANGI, SELANGOR, Hulu Langat, Selangor",ok,2.9470934,101.7720888,"Jalan 2/5, Seksyen 1, Bandar Baru Bangi, Kajang Municipal Council, Hulu Langat, Selangor, 43650, Malaysia",highway,tertiary
 "43650 BANDAR BARU BANGI, Hulu Langat, Selangor",ok,2.9504702,101.7787585,"43650, Bandar Baru Bangi, Kajang Municipal Council, Hulu Langat, Selangor, Malaysia",place,postcode
 "JALAN WAYANG,KANOWIT,, Kanowit, Sarawak",ok,2.1007127,112.1565575,"Jalan Wayang, Kanowit, Sibu Division, Sarawak, 96700, Malaysia",highway,secondary
+"LOT 385 DAN LOT 386,JALAN PAHANG,44000 KUALA KUBU BARU, SELANGOR, Hulu Selangor, Selangor",ok,3.5598059,101.6569342,"Medan Selera Jalan Pahang, Jalan Merdeka, Kampung Kelapa, Kampung Sungai Damar, Kuala Kubu Bharu, Hulu Selangor, Selangor, 44000, Malaysia",amenity,food_court
+"TMN SEMBRONG BARAT, 83700 YONG PENG, JOHOR,, Batu Pahat, Johor",ok,2.0103129,103.0666534,"Taman Sembrong Barat, Yong Peng, Batu Pahat, Johor, Malaysia",landuse,retail
+"83700 YONG PENG, Batu Pahat, Johor",ok,2.0157409,103.0673402,"83700, Yong Peng, Batu Pahat, Johor, Malaysia",place,postcode
+"KM 1, JLN LABIS, 83700 YONG PENG, JOHOR,, Batu Pahat, Johor",ok,2.0197058,103.056741,"Jalan Labis-Yong Peng, Taman Timur, Yong Peng, Batu Pahat, Johor, 83700, Malaysia",highway,trunk
+"22, JALAN BAHAGIA 7, TAMAN BAHAGIA, 28400 TEMERLOH PAHANG,, Temerloh, Pahang",ok,3.4514391,102.4104469,"Jalan Bahagia 7, Taman Permai Indah, Temerloh, Pahang, 28000, Malaysia",highway,unclassified
+"28400 TEMERLOH PAHANG, Temerloh, Pahang",ok,3.4735655,102.3449252,"28400, Temerloh, Pahang, Malaysia",place,postcode
+"NO. 69,JALAN KILANG PADI,45500 TANJONG KARANG, SELANGOR, Kuala Selangor, Selangor",ok,3.437796,101.1863208,"Jalan Headwork Kunci Air Buang, Kampung Sungai Tengi Kanan, Tanjong Karang, Kuala Selangor, Selangor, 45500, Malaysia",highway,tertiary
+"45500 TANJONG KARANG, Kuala Selangor, Selangor",ok,3.411293,101.1963884,"Jalan Kuala Selangor-Teluk Intan, Tanjong Karang, Kuala Selangor, Selangor, 45500, Malaysia",highway,trunk
+"3, JALAN SUNGAI AIR PUTIH,BANDAR AIR PUTIH,11000 BALIK PULAU, PULAU PINANG, Barat Daya, Pulau Pinang",ok,5.3704912,100.2221353,"Jalan Sungai Air Putih, Bandar Baru Air Putih (Botanica.Ct), Batu Hitam, South-West, George Town, Penang, 11000, Malaysia",highway,residential
+"KAMPUNG ALMA,14000 BUKIT MERTAJAM,PULAU PINANG, Seberang Perai Tengah, Pulau Pinang",ok,5.3426425,100.4653736,"Dewan Gerakan Desa Wawasan Kampung Baru Alma, Jalan Mesra, Taman Saujana Permai, Alma, Bukit Mertajam, Central Seberang Perai District, Seberang Perai, Penang, 14000, Malaysia",amenity,community_centre
+"62-G TO 68-G, KL TRADERS SQUARE,NO.99, JALAN GOMBAK,, Wangsa Maju, Kuala Lumpur",miss,,,,,
+"NO.72, JALAN MAHMUD,BALING,KEDAH DARUL AMAN.,, Baling, Kedah",ok,5.6739042,100.9158551,"Jalan Mahmud, Pekan Baling, Baling, Kedah, 09100, Malaysia",highway,primary
+"TAMAN NENAS, 09000 KULIM KEDAH,, Kulim, Kedah",ok,5.3861136,100.5577808,"Taman Nenas, Kampung Dusun, Kulim, Kedah, 09000, Malaysia",highway,unclassified
+"NO.1, JALAN PASAR, 96400 MUKAH SARAWAK.,, Mukah, Sarawak",ok,2.8971961,112.095706,"Jalan Pasar, Bandar Lama Mukah, Kampung Penakub Hilir, Mukah, Mukah Division, Sarawak, 96400, Malaysia",highway,tertiary
+"96400 MUKAH SARAWAK., Mukah, Sarawak",ok,2.8754752,112.0796992,"96400, Mukah, Mukah Division, Sarawak, Malaysia",place,postcode
+"NO.14 - NO. 15, BOULEVARD SETIA RAJA 2, 96400 MUKAH, SARAWAK,, Mukah, Sarawak",ok,2.8959743,112.0937624,"Lorong Boulevard Setia Raja 2A, Desa Cempaka, Mukah, Mukah Division, Sarawak, 96400, Malaysia",highway,service
+"96400 MUKAH, Mukah, Sarawak",ok,2.8754752,112.0796992,"96400, Mukah, Mukah Division, Sarawak, Malaysia",place,postcode
+"KOMPLEKS SUKAN IPOH,31400 IPOH PERAK,, Kinta, Perak",ok,4.6086926,101.102201,"DBI Sports Complex, Lebuh Cecil Rae, Fair Park, Ipoh Garden, Ipoh, Kinta, Perak, 30350, Malaysia",leisure,sports_centre
+"JALAN 7,31900 KAMPAR, PERAK,, Kampar, Perak",ok,4.3095396,101.1490558,"Jalan 7, New Wah Loong, Kampar, Perak, 31900, Malaysia",highway,residential
+"NO 5, JLN CAHAYA, TAMAN ANGGERIK DESA,35900 TANJONG MALIM, PERAK,, Muallim, Perak",ok,3.6900188,101.5230261,"Jalan Cahaya, Taman Anggerik Desa, Tanjong Malim, Kampung Lambak, Muallim, Perak, 35900, Malaysia",highway,unclassified
+"35900 TANJONG MALIM, Muallim, Perak",ok,3.6900079,101.5234848,"Tanjong Malim, Kampung Lambak, Muallim, Perak, 35900, Malaysia",place,quarter
+"JLN TASEK, TAMAN MUSIM BUNGA,31400 IPOH, PERAK,, Kinta, Perak",ok,4.6469968,101.1092565,"Jalan Tasek, Taman Musim Bunga, Tasek, Ipoh, Kinta, Perak, 30010, Malaysia",highway,unclassified
+"31400 IPOH, Kinta, Perak",ok,4.613229,101.1177231,"31400, Ipoh, Kinta, Perak, Malaysia",place,postcode
+"NO 99, JALAN DATO' ONN JAAFAR,30300 IPOH, PERAK,, Kinta, Perak",ok,4.5991023,101.0840481,"Cockman Street, Jawa Village, Ipoh, Kinta, Perak, 30300, Malaysia",highway,secondary
+"30300 IPOH, Kinta, Perak",ok,4.5974263,101.0847417,"30300, Jawa Village, Ipoh, Kinta, Perak, Malaysia",place,postcode
+"NO 2, JALAN ABU BAKAR, 86600 PALOH, JOHOR,, Kluang, Johor",ok,2.1893403,103.1952677,"Jalan Abu Bakar, Kampung Muhibbah, Paloh, Kluang, Johor, 86600, Malaysia",highway,unclassified
+"MILE 5,JALAN KOLOMBONG, INANAM,88450 KOTA KINABALU, SABAH., Kota Kinabalu, Sabah",ok,5.9915863,116.1243441,"Jalan Kolombong, Nountun Industrial Estate, Kolombong, Kota Kinabalu, West Coast Division, Sabah, 88400, Malaysia",highway,tertiary
+"88450 KOTA KINABALU, Kota Kinabalu, Sabah",ok,6.0104818,116.1273367,"88450, Kota Kinabalu, West Coast Division, Sabah, Malaysia",place,postcode
+"JALAN PRYER,PUSAT BANDAR SANDAKAN,90000 SANDAKAN, SABAH., Sandakan, Sabah",ok,5.8387129,118.1177966,"Jalan Pryer, Bandar Sandakan, Sandakan, Sandakan District, Sandakan Division, Sabah, 90008, Malaysia",highway,tertiary
+"BATU 14,JALAN MERLIMAU JASIN,77300 MERLIMAU, MELAKA, Jasin, Melaka",ok,2.1684619,102.4311838,"Jalan Merlimau Jasin, Merlimau, Jasin District, Malacca, 77300, Malaysia",highway,primary
+"TANJUNG PIANDANG,34250, PERAK,, Kerian, Perak",ok,5.0767426,100.3866619,"Tanjung Piandang, Kerian, Perak, 34250, Malaysia",place,town
+"34250, Kerian, Perak",ok,5.0713785,100.3878377,"34250, Kerian, Perak, Malaysia",place,postcode
+"4-14 JALAN PERNIAGAAN PAYAMAS,PUSAT PERNIAGAAN PAYAMAS,, Tangkak, Johor",ok,2.2740358,102.5433091,"Jalan Perniagaan Payamas, Pusat Perniagaan Payamas, Tangkak, Johor, 84900, Malaysia",highway,unclassified
+"NO. 9-G & 10-G, JALAN BATU CAVES,TAMAN BATU CAVES,68100 BATU CAVES, SELANGOR, Gombak, Selangor",ok,3.2359119,101.6790572,"Jalan Batu Caves, Taman Batu Caves, Kampung Indian Settlement Batu Caves, Batu Caves, Selayang Municipal Council, Gombak, Selangor, 68100, Malaysia",highway,secondary
+"NO 1 JLN MURAI 6/1F,SEKSYEN 6,40000 SHAH ALAM, SELANGOR, Petaling, Selangor",ok,3.0828579,101.5070263,"Jalan Murai 6/1F, Section 6, Shah Alam, Petaling, Selangor, 40604, Malaysia",highway,residential
+"TP-1,JALAN PAYAMAS,, Tangkak, Johor",ok,2.2699783,102.541422,"Jalan Payamas, Taman Happy, Tangkak, Johor, 84900, Malaysia",highway,trunk
+"11061, JALAN SUDA BAHAGIA,33300 GERIK, PERAK,, Gerik, Perak",ok,5.4357265,101.1292468,"Jalan Suda Bahagia, Taman Toh Purba Lahamat, Kampung Air Suda 2, Gerik, Hulu Perak District, Perak, 33300, Malaysia",highway,unclassified
+"11061, Gerik, Perak",ok,5.4306632,101.1296386,"Gerik, Hulu Perak District, Perak, Malaysia",landuse,residential
+"NO 12, JALAN BIDOR,35000 TAPAH,PERAK,, Tapah, Perak",ok,4.1509167,101.273067,"Jalan PR1MA Tapah, Residensi Tapah, Bidor, Batang Padang, Perak, 35500, Malaysia",highway,unclassified
+"35000 TAPAH, Tapah, Perak",ok,4.1967399,101.2586368,"Pejabat Hutan Daerah Perak Selatan, Jalan Raja, Tapah, Batang Padang, Perak, 35000, Malaysia",office,government
+"BATU 9, JALAN TRONG,34850 CHANGKAT JERING,PERAK,, Larut, Matang & Selama, Perak",ok,4.7621014,100.720304,"Jalan Trong, Kampung Chengal Jantan, Changkat Jering, Larut, Matang and Selama, Perak, 34850, Malaysia",highway,secondary
+"34850 CHANGKAT JERING, Larut, Matang & Selama, Perak",ok,4.7886103,100.7209975,"Changkat Jering, Taiping, Larut, Matang and Selama, Perak, 34850, Malaysia",place,town
+"NO.7, JALAN PADI RIA 13, BANDAR BARU UDA, 81200, JOHOR,, Johor Bahru, Johor",ok,1.4988262,103.7180073,"Jalan Padi Ria 13, Bandar Baru Uda, Johor Bahru, Johor, 81200, Malaysia",highway,residential
+"81200, Johor Bahru, Johor",ok,1.5048155,103.7157949,"81200, Johor Bahru, Johor, Malaysia",place,postcode
+"NO.1, JALAN NIAGA UTAMA, 81900 KOTA TINGGI JOHOR,, Kota Tinggi, Johor",ok,1.7300143,103.9006884,"Jalan Niaga Utama, Kota Tinggi, Johor, Malaysia",highway,unclassified
+"81900 KOTA TINGGI JOHOR, Kota Tinggi, Johor",ok,1.8082071,103.8896018,"81900, Kota Tinggi, Johor, Malaysia",place,postcode
+"NO 10A,JALAN 14/20,46100 PETALING JAYA, SELANGOR, Petaling Jaya, Selangor",ok,3.1097334,101.636087,"Jalan 14/20, Section 14, Petaling Jaya, Petaling, Selangor, 46200, Malaysia",highway,unclassified
+"46100 PETALING JAYA, Petaling Jaya, Selangor",ok,3.0998343,101.6327919,"46100, Petaling Jaya, Petaling, Selangor, Malaysia",place,postcode
+"JALAN PEKAKA 8/3,KOTA DAMANSARA,47810 PETALING JAYA, SELANGOR, Petaling Jaya, Selangor",ok,3.175713,101.5746825,"Jalan Pekaka 8/3, Taman Pekaka, PJU 5, Kota Damansara, Petaling Jaya, Petaling, Selangor, 47930, Malaysia",highway,unclassified
+"NO 47, JALAN PJU 5/10,DATARAN SUNWAY,47810 PETALING JAYA, SELANGOR, Petaling Jaya, Selangor",ok,3.151465,101.5937836,"Jalan PJU 5/10, Dataran Sunway Kota Damansara, PJU 5, Kota Damansara, Petaling Jaya, Petaling, Selangor, 47810, Malaysia",highway,unclassified
+"NO.44, JALAN DATO MUDA JAAFAR,44000 KUALA KUBU BHARU,HULU SELANGOR, SELANGOR, Hulu Selangor, Selangor",ok,3.5644686,101.6595333,"Jalan Dato Muda Jaafar, Kampung Asam Kumbang, Kuala Kubu Bharu, Hulu Selangor, Selangor, 44000, Malaysia",highway,tertiary
+"44000 KUALA KUBU BHARU, Hulu Selangor, Selangor",ok,3.560362,101.6585312,"Hulu Selangor Municpal Council, Jalan Bukit Kerajaan, Kampung Kelapa, Kampung Sungai Damar, Kuala Kubu Bharu, Hulu Selangor, Selangor, 44000, Malaysia",amenity,townhall
+"LOT. 49, JALAN DATO MUDA JAAFAR,44000 KUALA KUBU BHARU,HULU SELANGOR, SELANGOR, Hulu Selangor, Selangor",ok,3.5644686,101.6595333,"Jalan Dato Muda Jaafar, Kampung Asam Kumbang, Kuala Kubu Bharu, Hulu Selangor, Selangor, 44000, Malaysia",highway,tertiary
+"NO.2, JALAN ABDUL HAMID,44000 KUALA KUBU BHARU, HULU SELANGOR, SELANGOR,, Hulu Selangor, Selangor",ok,3.5632457,101.6584949,"Jalan Abdul Hamid, Kampung Kelapa, Kuala Kubu Bharu, Hulu Selangor, Selangor, 44000, Malaysia",highway,tertiary
+"82A - 82B, JALAN MASJID,SARIKEI,SARAWAK, Sarikei, Sarawak",ok,2.1309732,111.5200864,"Jalan Masjid Lama, Bandar Sarikei, Sarikei, Sarikei Division, Sarawak, 96107, Malaysia",highway,secondary
+"NO 113, JALAN AMPANG,KUALA LUMPUR,, Bukit Bintang, Kuala Lumpur",ok,3.1603523,101.7210402,"Jalan Ampang, Kampung Datuk Keramat, Kuala Lumpur, 50450, Malaysia",highway,secondary
+"2-G, JALAN TELAWI 5, BANGSAR BARU,KL,, Lembah Pantai, Kuala Lumpur",miss,,,,,
+"NO 24, JALAN 25/70A, DESA SRI HARTAMAS,KL,, Segambut, Kuala Lumpur",miss,,,,,
+"403, JALAN CHOW KIT,-,, Titiwangsa, Kuala Lumpur",miss,,,,,
+"40G, JALAN CHOW KIT,-,, Titiwangsa, Kuala Lumpur",miss,,,,,
+"NO.2, JALAN REJANG 6,SETAPAK JAYA,, Setiawangsa, Kuala Lumpur",miss,,,,,
+"259G, JALAN BATU BELAH,TAMAN BATU VIEW,, Batu, Kuala Lumpur",ok,3.2322156,101.6703324,"Jalan Batu Belah, Taman Batu View, Kepong, Kuala Lumpur, 68100, Malaysia",highway,residential
+"10148, JALAN SENTUL,SENTUL PASAR,, Batu, Kuala Lumpur",miss,,,,,
+"10148, Batu, Kuala Lumpur",ok,3.2018234,101.6710223,"Batu, Kuala Lumpur, 51200, Malaysia",place,suburb
+"23, JALAN MALINJA 2,TAMAN BUNGA RAYA,SETAPAK, Wangsa Maju, Kuala Lumpur",ok,3.2127569,101.7279309,"Jalan Malinja 2, Taman Bunga Raya, Desa Melawati, Wangsa Maju, Kuala Lumpur, 53300, Malaysia",highway,residential
+"NO.10-1, JALAN 14/22,SEKSYEN 14,46100 PETALING JAYA, SELANGOR, Petaling Jaya, Selangor",ok,3.1111969,101.6340093,"Jalan 14/22, Section 14, Petaling Jaya, Petaling, Selangor, 46200, Malaysia",highway,unclassified
+"29, JALAN SEMERBAK 20,TAMAN BUKIT DAHLIA,PASIR GUDANG, Johor Bahru, Johor",ok,1.4837506,103.9004312,"Jalan Semerbak 20, Taman Bukit Dahlia, Masai, Johor Bahru, Johor, 81750, Malaysia",highway,unclassified
+"NO 157, KAMPUNG JANA,KAMUNTING,PERAK, Larut, Matang & Selama, Perak",ok,4.8877548,100.7255326,"Kampung Jana, Kamunting, Larut, Matang and Selama, Perak, 34600, Malaysia",place,hamlet
+"NO.1, JLN SJ 1,TAMAN SELAYANG JAYA,68100 BATU CAVES, SELANGOR, Gombak, Selangor",ok,3.2398638,101.6500942,"Jalan SJ 1, Taman Selayang Jaya, Batu Caves, Selayang Municipal Council, Gombak, Selangor, 68100, Malaysia",highway,unclassified
+"NO.2, JLN SJ 3,TAMAN SELAYANG JAYA,68100 BATU CAVES, SELANGOR, Gombak, Selangor",ok,3.2386122,101.6513113,"Jalan SJ 3, Taman Selayang Jaya, Batu Caves, Selayang Municipal Council, Gombak, Selangor, 68100, Malaysia",highway,unclassified
+"MEDAN SELERA TAMAN GREENWOOD,68100 BATU CAVES,SELANGOR, Gombak, Selangor",miss,,,,,
+"PASAR AWAM PORT DICKSON,PORT DICKSON,, Port Dickson, Negeri Sembilan",ok,2.4262194,101.9310547,"Pasar Awam Pasir Panjang, Jalan Kampung Teluk, Pasir Panjang, Port Dickson, Negeri Sembilan, 71250, Malaysia",amenity,marketplace
+"PASAR AWAM REMBAU,REMBAU,, Rembau, Negeri Sembilan",ok,2.5187862,102.1573644,"Pasar Awam Kota, Jalan Seremban-Tampin, Kampung Jawa, Kota, Rembau, Negeri Sembilan, 71350, Malaysia",building,roof
+"NO.28, JALAN PERSISIRAN PERLING,TAMAN PERLING,, Johor Bahru, Johor",ok,1.4964339,103.6794114,"Jalan Persisiran Perling, Perling, Iskandar Puteri, Johor Bahru, Johor, 79150, Malaysia",highway,unclassified
+"EMART COMMERCIAL CENTRE,JALAN TUDAN,, Miri, Sarawak",miss,,,,,
+"NO 49, JALAN DURIAN,TAMAN KAMPAR JAYA,KAMPAR, PERAK, Kampar, Perak",ok,4.3354428,101.1562863,"Jalan Durian, Taman Kampar Jaya, Kampar, Perak, 31900, Malaysia",highway,residential
+"BATU 3, JALAN APAS,TAWAU,SABAH, Tawau, Sabah",ok,4.2512911,117.922648,"Jalan Apas, Kampung Sri Aman, Tawau, Tawau Division, Sabah, 91013, Malaysia",highway,trunk
+"NO. 98, JALAN KIARA 2,PUSAT PERNIAGAAN KIARA,BAHAU, Bahau, Negeri Sembilan",ok,2.8105654,102.3958517,"Jalan Kiara 2, Pusat Perniagaan Kiara, Bahau, Jempol, Negeri Sembilan, 72100, Malaysia",highway,unclassified
+"207-213, Lorong Tawas 13,Kampung Tawas,, Kinta, Perak",ok,4.6493628,101.1000736,"Lorong Tawas 13, Kampung Tawas, Ipoh, Kinta, Perak, 30010, Malaysia",highway,residential
+"Kampung Kepayang,Gopeng,, Kinta, Perak",ok,4.4929708,101.1528696,"Surau RTC Perak, KM 16, Gopeng Road, Kg. Baru Simpang Pulai, Kampung Kepayang, Kinta, Perak, 31300, Malaysia",amenity,place_of_worship
+"SOOK,SOOK,, Nabawan, Sabah",miss,,,,,
+"KENINGAU,KENINGAU,, Keningau, Sabah",ok,5.3316751,116.1523241,"Keningau, Interior Division, Sabah, 88900, Malaysia",place,city
+"KG BUKIT TUNGGAL,BUKIT TUNGGAL,, Kuala Nerus, Terengganu",ok,5.339226,103.1140932,"Tanah Perkuburan Besar Kg Bukit Tumboh, Kampung Bukit Tok Ris, Kampung Seberang Takir, Kuala Nerus, Terengganu, Malaysia",landuse,cemetery
+"KAMPUNG CHUANG,RASA,, Hulu Selangor, Selangor",ok,3.4942975,101.6313374,"Kampung Chuang, Rasa, Hulu Selangor, Selangor, 44200, Malaysia",place,neighbourhood
+"JALAN PJS 6/6B, PJS 6,PETALING JAYA,, Petaling Jaya, Selangor",ok,3.0805488,101.616556,"Jalan PJS 6/6B, Desa Mentari, PJS 6, Sunway City, Petaling Jaya, Petaling, Selangor, 46150, Malaysia",highway,unclassified
+"JALAN SUNGAI PINANG,GEORGE TOWN,, Timur Laut, Pulau Pinang",ok,5.4085964,100.3173423,"Sungai Pinang Road, Dato Keramat, Central George Town, North-East, George Town, Penang, 10150, Malaysia",highway,secondary
+"NO.77, JALAN LOKE YEW,28700 BENTONG, PAHANG, DARUL MAKMUR.,, Bentong, Pahang",ok,3.5225344,101.9099794,"Jalan Loke Yew, Kampung Chamang, Bentong, Pahang, 29700, Malaysia",highway,primary
+"26500 MARAN, Maran, Pahang",ok,3.616861,102.7348725,"26500, Maran, Pahang, Malaysia",place,postcode
+"JALAN EMAS 4,PUSAT PERNIAGAAN KOTA EMAS,, Pontian, Johor",ok,1.4785688,103.3999407,"Jalan Emas 4, Pusat Perniagaan Kota Emas, Pontian Kecil, Pontian, Johor, 82000, Malaysia",highway,service
+"6 JALAN 1/15,TAMAN SRI KLUANG,, Kluang, Johor",ok,2.1025179,103.392952,"Jalan 6, Taman Perdana, Kampung Sri Tambak, Kampung Gajah, Kluang, Johor, Malaysia",highway,residential
+"1 & 2,JALAN KIARAMAS 5,, Kluang, Johor",ok,2.0638823,103.3078169,"Jalan Kiaramas 5, Kluang, Johor, 86000, Malaysia",highway,residential
+"2, JALAN BERLIAN 1,TAMAN RENGAM JAYA,, Kluang, Johor",ok,1.8380321,103.3285967,"Kedai Runcit Nashi, No 2, Jalan Berlian 1, Taman Renggam Jaya, Simpang Renggam, Kluang, Johor, 86200, Malaysia",shop,supermarket
+"7 & 9, TAMAN BAKRI INDAH,BUKIT BAKRI,, Muar, Johor",ok,2.0402812,102.6605194,"Jalan Taman Bakri Indah, Sekolah Menengah Kebangsaan Tun Dr. Ismail, Muar, Johor, 84200, Malaysia",highway,service
+"NO: 89 & 91 (G), JLN PELABUR B 23/B,SEKSYEN 23, 40300 SHAH ALAM,, Petaling, Selangor",ok,3.0450079,101.5259226,"Jalan Pelabur B 23/B, Section 23, Shah Alam, Petaling, Selangor, 40300, Malaysia",highway,unclassified
+"NO. 65 LORONG BUKIT SETONGKOL MAJU 17,BUKIT SETONGKOL,KUANTAN, PAHANG, Kuantan, Pahang",ok,3.8064996,103.3009269,"Lorong Bukit Setongkol Maju 17, Taman LKNP Bukit Setongkol, Bukit Setongkol, Kuantan, Pahang, 25100, Malaysia",highway,residential
+"1-11, JALAN PUTRA 2,TAMAN DESA DENGKIL,43800 DENGKIL, SELANGOR., Sepang, Selangor",ok,2.8681313,101.6766185,"Jalan Emas 7, Taman Desa Dengkil, Dengkil, Sepang, Selangor, 43800, Malaysia",highway,residential
+"TAMAN BAGAN BARU,BUTTERWORTH,, Seberang Perai Utara, Pulau Pinang",ok,5.4033159,100.3727577,"Taman Bagan Baru, Bagan Dalam, Butterworth, North Seberang Perai District, Seberang Perai, Penang, Malaysia",place,neighbourhood
+"TAMAN BAGAN,BUTTERWORTH,, Seberang Perai Utara, Pulau Pinang",ok,5.4102677,100.3846113,"Taman Bagan, Butterworth, North Seberang Perai District, Seberang Perai, Penang, Malaysia",place,neighbourhood
+"NO 27,HALAMAN PASAR,, Larut, Matang & Selama, Perak",ok,4.8505783,100.7407825,"Halaman Pasar, Kampung Jambu, Taiping, Larut, Matang and Selama, Perak, 34000, Malaysia",highway,tertiary
+"FELDA CHIKU 3,GUA MUSANG,, Gua Musang, Kelantan",ok,4.9789903,102.2018949,"FELDA Chiku 3, Gua Musang, Kelantan, Malaysia",place,village
+"KAWASAN PERINDUSTRIAN CHENDERING,KUALA TERENGGANU,, Kuala Terengganu, Terengganu",ok,5.2692731,103.1616376,"Chendering Industrial Area, Kuala Terengganu, Terengganu, Malaysia",landuse,industrial
+"3917 JALAN BATAS BARU,KUALA TERENGGANU,, Kuala Terengganu, Terengganu",ok,5.327458,103.1381215,"Jalan Batas Baru, Batu Buruk, Kuala Terengganu, Terengganu, 20300, Malaysia",highway,secondary
+"5218-B JALAN BUKIT TUNGGAL,KUALA TERENGGANU,, Kuala Nerus, Terengganu",ok,5.3476889,103.1179151,"Jalan Hulu Takir, Taman Perumahan Bukit Tunggal, Kampung Seberang Takir, Kuala Nerus, Terengganu, 20100, Malaysia",highway,tertiary
+"PAYA BUNGA PLAZA,JALAN TOK LAM,KUALA TERENGGANU, Kuala Terengganu, Terengganu",ok,5.3310073,103.1377714,"Paya Bunga Plaza, Jalan Tok Lam, Batu Buruk, Kuala Terengganu, Terengganu, 20100, Malaysia",shop,mall
+"JELAWAT BACHOK,BACHOK,, Bachok, Kelantan",ok,5.996822,102.4037088,"Universiti Malaysia Kelantan Kampus Bachok, Jalan Denai 1, Taman Denai Melawi, Kampung Rekang, Jelawat, Bachok, Kelantan, 16300, Malaysia",amenity,university
+"1811, JALAN TEMENGGONG HAJI GOBIL,,PETRA JAYA,, Kuching, Sarawak",ok,1.5954546,110.3350642,"Jalan Temenggong Haji Gobil, Petra Jaya, Kuching, Kuching Division, Sarawak, 93000, Malaysia",highway,residential
+"JALAN DELIMA,TAMAN KOTA JAYA,KOTA TINGGI, Kota Tinggi, Johor",ok,1.7378677,103.8944766,"Jalan Delima, Taman Kota Jaya, Kota Tinggi, Johor, Malaysia",highway,tertiary
+"LOT 2965,KAWASAN PERINDUSTRIAN CHENDERING,, Kuala Terengganu, Terengganu",miss,,,,,
+"JALAN KUNDASANG KAULUAN,RANAU, SABAH,, Ranau, Sabah",ok,5.9862748,116.5748581,"Jalan Kundasang - Kauluan, Kampung Desa Aman, Kundasang, Ranau, West Coast Division, Sabah, 89308, Malaysia",highway,tertiary
+"TAMPARULI,SABAH,, Tamparuli, Sabah",ok,6.1216776,116.268554,"Tamparuli Domestic Forest, Tamparuli, Tuaran, West Coast Division, Sabah, Malaysia",boundary,protected_area
+"NO 7 JALAN SAGU 33,TAMAN DAYA,, Johor Bahru, Johor",ok,1.5476247,103.763892,"Jalan Sagu 33, Taman Daya, Tebrau, Johor Bahru, Johor, 81100, Malaysia",highway,unclassified
+"3099 JALAN MERBAU 1,BANDAR PUTRA,, Johor Bahru, Johor",miss,,,,,
+"44-01 JLN PADI RIA 13,BANDAR BARU UDA,81200 JOHOR BAHRU, Johor Bahru, Johor",ok,1.4994986,103.7185501,"Jalan Padi Ria 13, Bandar Baru Uda, Johor Bahru, Johor, 81200, Malaysia",highway,residential
+"NO 27 JALAN PEDADA,TAMAN KOTA JAYA,81900 KOTA TINGGI, Kota Tinggi, Johor",ok,1.7382596,103.8897331,"Jalan Pedada, Taman Kota Jaya, Kota Tinggi, Johor, Malaysia",highway,unclassified
+"NO 156,TAMAN JAYA,KEMAYAN, Bera, Pahang",ok,3.1426307,102.3669303,"Lorong Taman Jaya 6, Kemayan, Bera, Pahang, Malaysia",highway,residential
+"NO 2,JALAN SRI KERAYONG 2,BANDAR BERA, Bera, Pahang",ok,3.2699134,102.4559295,"Jalan Sri Kerayong 2, Bera Town, Bera, Pahang, 28200, Malaysia",highway,unclassified
+"NO 132 & 134 (G),JALAN INTAN 5,BANDAR BARU TELUK INTAN, Hilir Perak, Perak",ok,4.0192268,101.0214185,"Jalan Intan 5, Bandar Baru Business Centre, Bandar Baru, Teluk Intan, Hilir Perak, Perak, 36000, Malaysia",highway,residential
+"NO 2380, TAMAN SAMUDERA,SERI MANJUNG,, Manjung, Perak",miss,,,,,
+"JALAN KLEBANG RIA 2,TAMAN KLEBANG RIA,, Kinta, Perak",ok,4.6825235,101.1173585,"Jalan Klebang Ria 2, Taman Klebang Ria, Klebang, Chemor, Ipoh, Kinta, Perak, 31200, Malaysia",highway,unclassified
+"38, PERSIARAN PULAI JAYA 9,BANDAR PULAI JAYA,, Kinta, Perak",ok,4.5222562,101.1227662,"Persiaran Pulai Jaya 9, Bandar Pulai Jaya, Kampung Kepayang, Kinta, Perak, 31300, Malaysia",highway,unclassified
+"53, SELASAR ROKAM 11,TAMAN IPOH JAYA,, Kinta, Perak",ok,4.5769322,101.1233497,"Selasar Rokam 11, Taman Ipoh Jaya, Gunung Rapat, Ipoh, Kinta, Perak, 31350, Malaysia",highway,residential
+"NO 24,JALAN TAS 3,TAMAN TAS, Kuantan, Pahang",ok,3.7754705,103.2349649,"Jalan Tas 3, Taman Tas, Jaya Gading, Kuantan, Pahang, 26070, Malaysia",highway,residential
+"NO.18,SIMUNJAN,, Simunjan, Sarawak",ok,1.3924569,110.7532566,"Simunjan, Samarahan Division, Sarawak, 94800, Malaysia",place,town
+"NO 2929,JALAN KELISA EMAS 1,, Seberang Perai Tengah, Pulau Pinang",miss,,,,,
+"6 & 8 JALAN KEMAJUAN,TAMAN DESA RAHMAT,JOHOR BAHRU, Johor Bahru, Johor",ok,1.5002736,103.7071892,"Jalan Kemajuan, Taman Desa Rahmat, Tampoi, Johor Bahru, Johor, 81200, Malaysia",highway,residential
+"NO 14 JALAN SUSUR LARKIN PERDANA 2,LARKIN PERDANA,JOHOR BAHRU, Johor Bahru, Johor",ok,1.5009105,103.7488517,"Jalan Susur Larkin Perdana 2, Larkin Perdana, Larkin, Johor Bahru, Johor, 80350, Malaysia",highway,unclassified
+"06700 PENDANG KEDAH,PENDANG,, Pendang, Kedah",ok,6.0051608,100.4854206,"06700, Pendang, Kedah, Malaysia",place,postcode
+"06700 PENDANG KEDAH, Pendang, Kedah",ok,6.0051608,100.4854206,"06700, Pendang, Kedah, Malaysia",place,postcode
+"JALAN LEMBAH IMPIANA 1,,TAMAN LEMBAH IMPIANA,,KULIM. KEDAH, Kulim, Kedah",ok,5.3699222,100.5319655,"Jalan Lembah Impiana 1, Lembah Impiana, Taman Selasih, Kulim, Kedah, 09000, Malaysia",highway,unclassified
+"TAMAN GEDUNG HEIGHT,BAYAN LEPAS,, Barat Daya, Pulau Pinang",ok,5.3158252,100.2805755,"Taman Gedung Height Playground, Bayan Lepas, South-West, George Town, Penang, Malaysia",landuse,recreation_ground
+"7150 KAMPUNG BELUKAR JAMBU,KUALA TERENGGANU,, Kuala Terengganu, Terengganu",ok,5.2680364,103.1446383,"Kampung Belukar Jambu, Kampung Bukit, Kuala Terengganu, Terengganu, 20180, Malaysia",place,neighbourhood
+"NO 16-20 JALAN PUTRA 1/5,BANDAR IOI,, Segamat, Johor",ok,2.49715,102.8747159,"Jalan Putra 1/5, Bandar IOI Segamat, Segamat, Johor, 85020, Malaysia",highway,tertiary
+"NO 30,JALAN TAS 4,TAMAN TAS, Kuantan, Pahang",ok,3.7707546,103.235764,"Jalan Tas 4, Taman Tas, Jaya Gading, Kuantan, Pahang, 26070, Malaysia",highway,residential
+"NO 39 JALAN SIERRA PERDANA 2/1,TAMAN SIERRA PERDANA,81750 MASAI, Johor Bahru, Johor",ok,1.4813246,103.8670879,"Jalan Sierra Perdana 1/2, Sierra Perdana, Kampung Sungai Rinting, Masai, Johor Bahru, Johor, 81750, Malaysia",highway,residential
+"81750 MASAI, Johor Bahru, Johor",ok,1.4824109,103.9070509,"Johor Circuit, Jalan Litar, Masai, Johor Bahru, Johor, 81750, Malaysia",highway,raceway
+"13, LORONG LIU SHAN BANG,KOTA SENTOSA, KUCHING,, Kuching, Sarawak",ok,1.478579,110.333963,"Lorong Liu Shan Bang 3B, Kuarters Meteorologi Kuching, Stampin Tengah, Kota Sentosa, Kuching, Kuching Division, Sarawak, 93250, Malaysia",highway,residential
+"KAMPUNG SEMERAH PADI,KUCHING,, Kuching, Sarawak",ok,1.5833191,110.3251935,"Taman Sri Depo, Kampung Semerah Padi, Petra Jaya, 93050 Kuching, Sarawak, Petra Jaya, Kuching, Kuching Division, Sarawak, 93050, Malaysia",place,neighbourhood
+"KAMPUNG MELABAN,KOTA SAMARAHAN,, Kota Samarahan, Sarawak",ok,1.4557109,110.4241399,"Institut Tadbiran Awam Negara (INTAN) Kampus Wilayah Sarawak, Kuching / Samarahan / Asajaya Expressway, Kampung Mangka, Kota Samarahan, Samarahan, Samarahan Division, Sarawak, 94300, Malaysia",amenity,college
+"BATU 10,KOTA PADAWAN,, Kota Padawan, Sarawak",ok,1.4270951,110.3263485,"Pasar Batu 10, Kota Padawan, Samarahan, Samarahan Division, Sarawak, Malaysia",landuse,retail
+"Putrajaya,Putrajaya,, Wp Putrajaya, Putrajaya",miss,,,,,
+"LOT 1385, JALAN INDUSTRI BOLTON,,68100 BATU CAVES,, Gombak, Selangor",ok,3.2443837,101.6955579,"Jalan TIB 3/1, Taman Industri Bolton, Batu Caves, Selayang Municipal Council, Gombak, Selangor, 68100, Malaysia",highway,unclassified
+"NO. 62, JALAN KWENG HITAM,MACHANG,, Machang, Kelantan",ok,5.7767766,102.2159339,"Jalan Kweng Hitam, Kampung Gertak Kweng Hitam, Machang, Kelantan, 18500, Malaysia",highway,secondary
+"Kota,Marudu,, Kota Marudu, Sabah",ok,6.4957848,116.7683526,"Taman Kota Marudu, Kota Marudu, Kudat Division, Sabah, 89108, Malaysia",leisure,park
+"PEKAN TAMPARULI,TAMPARULI,, Tamparuli, Sabah",ok,6.1358851,116.2680805,"Jalan Pekan Tamparuli, Tamparuli, Tuaran, West Coast Division, Sabah, 89257, Malaysia",highway,unclassified
+"10243, JALAN BATU CAVES,,TAMAN SAMUDRA, 68100, BATU CAVES, SELANGOR,, Gombak, Selangor",ok,3.2314815,101.6928976,"Jalan Sinar Samudra 3, Taman Sinar Samudra, Batu Caves, Selayang Municipal Council, Gombak, Selangor, 65100, Malaysia",highway,residential
+"10243, Gombak, Selangor",ok,3.2330444,101.7145742,"Gombak, Selayang Municipal Council, Gombak, Selangor, 65100, Malaysia",place,town
+"JALAN DATO MUDA JAAFAR,44000 KUALA KUBU BHARU,, Hulu Selangor, Selangor",ok,3.5644686,101.6595333,"Jalan Dato Muda Jaafar, Kampung Asam Kumbang, Kuala Kubu Bharu, Hulu Selangor, Selangor, 44000, Malaysia",highway,tertiary
+"Lrg Peremba 1,,Taman Anggerik,,Alor Setar, Kedah, Kota Setar, Kedah",ok,6.1035165,100.3521583,"Lorong Peremba, Taman Pelangi, Taman Cemara, Alor Setar, Kota Setar, Kedah, 05050, Malaysia",highway,unclassified
+"NO 7, JALAN MALUNG 17/19,,SEKSYEN 17, 40200 SHAH ALAM,, Petaling, Selangor",ok,3.0459769,101.5044164,"Jalan Malung 17/19, Section 17, Shah Alam, Petaling, Selangor, 40200, Malaysia",highway,residential
+"40200 SHAH ALAM, Petaling, Selangor",ok,3.0551266,101.5136636,"40200, Shah Alam, Petaling, Selangor, Malaysia",place,postcode
+"NO 14, JALAN TIMUN 24/E,,SEKSYEN 24, 40300 SHAH ALAM,, Petaling, Selangor",ok,3.0369201,101.5204224,"Jalan Timun E 24/E, Section 24, Shah Alam, Petaling, Selangor, 40300, Malaysia",highway,residential
+"NO QG 43 & QG 45 (G), JLN PLUMBUM U7/U,,SEKSYEN 7, 40000 SHAH ALAM,, Petaling, Selangor",ok,3.0672194,101.4894297,"Jalan Plumbum U7/U, Section 7, Shah Alam, Petaling, Selangor, 40450, Malaysia",highway,unclassified
+"NO 13 & 15 (G), JLN CETAK 16/3,,SEKSYEN 16, 40200 SHAH ALAM,, Petaling, Selangor",ok,3.0579795,101.5071702,"Jalan Cetak 16/3, Section 16, Shah Alam, Petaling, Selangor, 40200, Malaysia",highway,service
+"NO 1-G & 3-G, JALAN PIAI 1,,TAMAN PIAI, 45000 KUALA SELANGOR,, Kuala Selangor, Selangor",ok,3.327314,101.2618121,"Jalan Taman Seri Piai, Taman Telaga Tujuh, Bandar Malawati, Kuala Selangor, Selangor, 45000, Malaysia",highway,residential
+"NO 80, JALAN SULTAN IBRAHIM,,45000 KUALA SELANGOR,, Kuala Selangor, Selangor",ok,3.3424795,101.2488932,"Jalan Sultan Ibrahim, Kuala Selangor Old Town, Pasir Penambang, Kuala Selangor, Selangor, 45000, Malaysia",highway,tertiary
+"NO 16, LORONG TERATAI 2/12,,BANDAR BARU, 45000 KUALA SELANGOR,, Kuala Selangor, Selangor",ok,3.3227137,101.2611841,"Lorong Teratai 2/12, Bandar Baru Kuala Selangor, Bandar Malawati, Kuala Selangor, Selangor, 45000, Malaysia",highway,residential
+"NO 9, JALAN KSU 1,,TAMAN KUALA SELANGOR, 45000 KUALA SELANGOR,, Kuala Selangor, Selangor",ok,3.3326843,101.268133,"Jalan KSU 1, Taman Kuala Selangor Jaya, Kuala Selangor, Selangor, 45000, Malaysia",highway,residential
+"173, JALAN KILANG PADI,,45500 TANJONG KARANG,, Kuala Selangor, Selangor",ok,3.437796,101.1863208,"Jalan Headwork Kunci Air Buang, Kampung Sungai Tengi Kanan, Tanjong Karang, Kuala Selangor, Selangor, 45500, Malaysia",highway,tertiary
+"30, JALAN KAJANG PERDANA,,TAMAN KAJANG PERDANA, 43000 KAJANG,, Hulu Langat, Selangor",ok,3.0481164,101.7383452,"30, Jalan Damai Impian 6, Taman Damai Impian, Bandar Damai Perdana, Cheras, Kajang Municipal Council, Hulu Langat, Selangor, 56000, Malaysia",place,house
+"LOT621 JALAN MAT RAJI, PADANG JAWA,,40200 SHAH ALAM,, Petaling, Selangor",ok,3.049836,101.4910095,"AQILAH KHAYLA RESOURCES, LOT 621, Jalan Mat Raji, Padang Jawa, Section 17, Shah Alam, Petaling, Selangor, 40200, Malaysia",shop,yes
+"NO 28, JALAN ZIRKON E7/E SEKSYEN 7,40000, SHAH ALAM,, Petaling, Selangor",ok,3.0762572,101.4971494,"Jalan Zirkon E7/E, Section 7, Shah Alam, Petaling, Selangor, 40000, Malaysia",highway,unclassified
+"40000, Petaling, Selangor",ok,3.0724218,101.5031772,"40000, Shah Alam, Petaling, Selangor, Malaysia",place,postcode
+"NO 2, JALAN JELAPANG 1,,JELAPANG,, Kinta, Perak",ok,4.6402126,101.0640201,"Jalan Jelapang 1, Jelapang Square, Kampung Jelapang Jaya, Ipoh, Kinta, Perak, 30020, Malaysia",highway,unclassified
+"4 & 6, JALAN TAWAS BARU 1,,TAMAN TASEK DAMAI,, Kinta, Perak",ok,4.6522954,101.1045781,"Jalan Tawas Baru 1, Taman Tasek Damai, Tasek, Ipoh, Kinta, Perak, 30010, Malaysia",highway,residential
+"NO 22, JALAN BESAR,SUNGKAI,, Batang Padang, Perak",ok,3.9981859,101.308199,"Jalan Besar, Pekan Lama, Kampung Gimbol, Sungkai, Batang Padang, Perak, 35600, Malaysia",highway,tertiary
+"NO 385, TAMAN SAMUDERA,,SERI MANJUNG,, Manjung, Perak",ok,4.2039945,100.6624352,"Taman Samudera, Seri Manjung, Manjung, Perak, 32040, Malaysia",place,neighbourhood
+"NO 27,JALAN RAJA,TAPAH,, Batang Padang, Perak",ok,4.1973814,101.2572983,"Jalan Raja, Taman Bukit Perdana, Tapah, Batang Padang, Perak, 35000, Malaysia",highway,tertiary
+"1818,JALAN ROZHAN,BUKIT MERTAJAM, Seberang Perai Tengah, Pulau Pinang",miss,,,,,
+"TAMAN SENTOSA,JALAN KULIM,BUKIT MERTAJAM, Seberang Perai Tengah, Pulau Pinang",ok,5.3531883,100.4729084,"Taman Sentosa, Jalan Kulim, Bukit Mertajam, Central Seberang Perai District, Seberang Perai, Penang, 14000, Malaysia",highway,bus_stop
+"JALAN PADANG TEMBAK,,TELUK INTAN,, Hilir Perak, Perak",ok,3.9923374,101.0420164,"Jalan Padang Tembak, Teluk Intan, Hilir Perak, Perak, 36000, Malaysia",highway,secondary
+"NO. 12A & 16 (G), JALAN DANAU NIAGA 1,TAMAN DANAU KOTA,, Wangsa Maju, Kuala Lumpur",miss,,,,,
+"NO. 12, JALAN REJANG 6,TAMAN SETAPAK JAYA,SETAPAK, Setiawangsa, Kuala Lumpur",miss,,,,,
+"NO. 51, JALAN RAMPAI NIAGA 5,MEDAN NIAGA RAMPAI,, Setiawangsa, Kuala Lumpur",miss,,,,,
+"NO. 24, JALAN RAMPAI NIAGA 3,TAMAN SRI RAMPAI,, Setiawangsa, Kuala Lumpur",ok,3.1981442,101.72834,"Jalan Rampai Niaga 3, Taman Sri Rampai, Wangsa Maju, Kuala Lumpur, 53300, Malaysia",highway,unclassified
+"NO. 1 & 2, LORONG DESA SAPURA 1,,TAMAN DESA SAPURA,,KUALA NERANG, KEDAH, Padang Terap, Kedah",ok,6.2456474,100.602915,"Lorong Desa Sapura 4, Taman Desa Sapura, Kuala Nerang, Padang Terap, Kedah, 06300, Malaysia",highway,residential
+"NO. 17 & 18 (G), JALAN LIPIS JAYA 2,,PUSAT PERNIAGAAN LIPIS JAYA,KUALA LIPIS, Lipis, Pahang",ok,4.1875725,102.0495169,"Jalan Lipis Jaya 3, Pusat Perniagaan Lipis Jaya, Kuala Lipis, Lipis, Pahang, 27200, Malaysia",highway,tertiary
+"NO: 96 & 98 (G), JLN TEMERLOH JAYA,,TMN TEMERLOH JAYA,,, Temerloh, Pahang",ok,3.459962,102.3970304,"Jalan Temerloh Jaya, Taman Temerloh Jaya, Songsang, Kampung Paya Dalam, Temerloh, Pahang, 28000, Malaysia",highway,tertiary
+"60, Jalan Saujana 1/1, Taman Saujana,,75450 Melaka,, Melaka Tengah, Melaka",miss,,,,,
+"75450 Melaka, Melaka Tengah, Melaka",ok,2.1942647,102.2486651,"Malacca City, Central Malacca, Malacca, 75100, Malaysia",place,city
+"757B, Jln Emas 9, Taman Kerjasama,,75450 Bukit Beruang, Melaka,, Melaka Tengah, Melaka",ok,2.2459376,102.2724694,"Jalan Emas 9, Taman Kerjasama, Bukit Beruang, Kampung Bukit Beruang Jaya, Ayer Keroh, Hang Tuah Jaya Municipal Council, Central Malacca, Malacca, 75350, Malaysia",highway,residential
+"75450 Bukit Beruang, Melaka Tengah, Melaka",ok,2.2430806,102.2730827,"Jalan Bukit Melaka 1/4, Taman Kerjasama, Bukit Beruang, Kampung Bukit Beruang Jaya, Ayer Keroh, Hang Tuah Jaya Municipal Council, Central Malacca, Malacca, 75460, Malaysia",highway,residential
+"JALAN SUARAH,SIBU,, Sibu, Sarawak",ok,2.3084838,111.8325682,"Jalan Suarah, Sibu, Sibu Division, Sarawak, 96000, Malaysia",highway,residential
+"1501, KAMPUNG GONG TOK NASEK,JALAN PANJI ALAM,, Kuala Terengganu, Terengganu",miss,,,,,
+"LORONG PAHLAWAN 7A2,,SIBU,, Sibu, Sarawak",ok,2.3030194,111.8492512,"Lorong Pahlawan 9, Sibu, Sibu Division, Sarawak, 96000, Malaysia",highway,unclassified
+"LORONG REJANG 3,,SIBU,, Sibu, Sarawak",ok,2.3091921,111.8380995,"Lorong Rejang Park 14, Sibu, Sibu Division, Sarawak, 96000, Malaysia",highway,residential
+"JALAN TUN ABANG HAJI OPENG,,SIBU,, Sibu, Sarawak",ok,2.3030239,111.8270467,"Jalan Tun Abang Haji Openg, Sibu, Sibu Division, Sarawak, 96000, Malaysia",highway,secondary
+"JALAN MANTIS,,SIBU,, Sibu, Sarawak",ok,2.2522182,111.8502987,"Jalan Mantis, Sibu, Sibu Division, Sarawak, 96000, Malaysia",highway,residential
+"JALAN KUBU,KANOWIT,, Kanowit, Sarawak",ok,2.1019784,112.1576139,"Jalan Kubu, Kanowit, Sibu Division, Sarawak, 96700, Malaysia",highway,secondary
+"7 JALAN KUBU,,KANOWIT,, Kanowit, Sarawak",ok,2.1019784,112.1576139,"Jalan Kubu, Kanowit, Sibu Division, Sarawak, 96700, Malaysia",highway,secondary
+"NO. 66G & 68G, JALAN RIMBUNAN RAYA,LAMAN RIMBUNAN,KEPONG, Kepong, Kuala Lumpur",ok,3.2130133,101.64778,"Jalan Rimbunan Raya, Laman Rimbunan, Kepong, Kuala Lumpur, 52100, Malaysia",highway,unclassified
+"PT1420, KAMPUNG KIJANG,JALAN PANTAI CAHAYA BULAN,, Kota Bharu, Kelantan",miss,,,,,
+"LOT 590,JALAN PUDU,, Cheras, Kuala Lumpur",ok,3.1207532,101.7297287,"Jalan Pudu Hulu, Pudu Ulu, Cheras, Kuala Lumpur, 51500, Malaysia",highway,unclassified
+"JALAN SAN PENG,,PUDU,, Cheras, Kuala Lumpur",miss,,,,,
+"No. 11G & 15G, Jalan Sri Permaisuri 9,,Bandar Sri Permaisuri, 56000 Kuala Lumpur.,, Bandar Tun Razak, Kuala Lumpur",ok,3.0925072,101.711722,"Jalan Sri Permaisuri, Taman Mulia, Bandar Tun Razak, Cheras, Kuala Lumpur, 56000, Malaysia",highway,secondary
+"56000 Kuala Lumpur., Bandar Tun Razak, Kuala Lumpur",ok,3.0788654,101.7032388,"Kuala Lumpur–Seremban Expressway, Bandar Tun Razak, Salak South, Kuala Lumpur, 56000, Malaysia",highway,motorway
+"39, Jalan Dwitasik 1,Dataran Dwitasik Cheras, 56000 Kuala Lumpur,, Bandar Tun Razak, Kuala Lumpur",miss,,,,,
+"56000 Kuala Lumpur, Bandar Tun Razak, Kuala Lumpur",ok,3.0797736,101.7032383,"Kuala Lumpur–Seremban Expressway, Desa Petaling, Bandar Tun Razak, Salak South, Kuala Lumpur, 56000, Malaysia",highway,motorway
+"NO 498-0-3 & 498-0-4, WISMA INDAH,JALAN TUN RAZAK,, Cheras, Kuala Lumpur",ok,3.1336288,101.7186321,"Wisma Indah, Jalan Tun Razak, Maluri, Cheras, Kuala Lumpur, 55720, Malaysia",building,commercial
+"15, Jalan Jujur 2,Bandar Tun Razak, Cheras, 56000 Kuala Lumpur.,, Bandar Tun Razak, Kuala Lumpur",ok,3.0873161,101.721039,"Jalan Jujur 2, Bandar Tun Razak, Cheras, Kuala Lumpur, 56000, Malaysia",highway,unclassified
+"JALAN 1/77C,PUDU,, Cheras, Kuala Lumpur",ok,3.1279208,101.7389745,"Jalan 1/91, Maluri, Cheras, Kuala Lumpur, 51500, Malaysia",highway,tertiary
+"NO 95,JALAN TIONG NAM,, Bukit Bintang, Kuala Lumpur",ok,3.1629926,101.6951379,"Jalan Tiong Nam, Tiong Nam Settlement, Chow Kit, Sentul, Kuala Lumpur, 50730, Malaysia",highway,residential
+"46-58, Jalan Gangsa,,Sungai Besi, 57000 Kuala Lumpur,, Bandar Tun Razak, Kuala Lumpur",miss,,,,,
+"57000 Kuala Lumpur, Bandar Tun Razak, Kuala Lumpur",ok,3.0752443,101.7025968,"Kuala Lumpur–Seremban Expressway, Taman Castlefield, Bandar Tun Razak, Sri Petaling, Kuala Lumpur, 57000, Malaysia",highway,motorway
+"3, Jalan 10/144A,Taman Bukit Cheras, 56000 Kuala Lumpur.,, Bandar Tun Razak, Kuala Lumpur",miss,,,,,
+"LOT 2041, KAMPUNG WAKAF STAN,KOTA BHARU,, Kota Bharu, Kelantan",ok,6.0817659,102.2865988,"Ingter Trading, Lot 2342 A. B, C & D, Jalan Tok Kenali, Taman Pemuda Sentosa, Kampung Wakaf Stan, Kota Bharu, Kelantan, 16150, Malaysia",shop,paint
+"51624, JALAN PANTAI DALAM,TAMAN PANTAI INDAH,, Lembah Pantai, Kuala Lumpur",ok,3.0904759,101.6694448,"Jalan Pantai Dalam, Kampung Pantai Dalam, Pantai Dalam, Kuala Lumpur, 59200, Malaysia",highway,tertiary
+"51624, Lembah Pantai, Kuala Lumpur",ok,3.101597,101.6688966,"Pantai Dalam, Kuala Lumpur, 58000, Malaysia",place,suburb
+"85, Lorong Tabuan Dayak 16,,-,-, Kuching, Sarawak",ok,1.5231774,110.3635559,"Lorong Tabuan Dayak 16, Urat Mata, Kuching, Kuching Division, Sarawak, 93000, Malaysia",highway,residential
+"32 JALAN 1/76D,DESA PANDAN 55100 KUALA LUMPUR,, Titiwangsa, Kuala Lumpur",miss,,,,,
+"DESA PANDAN 55100 KUALA LUMPUR, Titiwangsa, Kuala Lumpur",miss,,,,,
+"JALAN TUANKU ABDUL RAHMAN,50100 KUALA LUMPUR,, Titiwangsa, Kuala Lumpur",miss,,,,,
+"50100 KUALA LUMPUR, Titiwangsa, Kuala Lumpur",ok,3.1772371,101.7017532,"Fa-Yi Chong-De Kuala Lumpur Center, Persiaran Titiwangsa 3, Sentul, Kuala Lumpur, 50586, Malaysia",amenity,place_of_worship
+"10, JALAN SERI BINTANG,SEGAMBUT,, Segambut, Kuala Lumpur",ok,3.1842745,101.6468095,"Jalan Seri Bintang, Taman Sri Sinar, Segambut, Kepong, Kuala Lumpur, 52200, Malaysia",highway,tertiary
+"39, JALAN 3/62B,BANDAR MENJALARA,, Segambut, Kuala Lumpur",miss,,,,,
+"PERSIARAN DESA SERAYA 2,,DESA SERAYA,,ALOR SETAR, KEDAH., Kota Setar, Kedah",ok,6.0795453,100.3569978,"Persiaran Desa Seraya 2, Taman Desa Seraya, Taman Desa Kiara Fasa 1, Kampung Teluk Bagan, Kota Setar, Kedah, 05400, Malaysia",highway,unclassified
+"LOT 1876,,KAMPUNG MERANTI,,, Pasir Mas, Kelantan",miss,,,,,
+"466,JALAN KUALA KRAI,KOTA BHARU,KELANTAN, Kota Bharu, Kelantan",ok,6.1009966,102.2401959,"Jalan Tuan Guru Nik Abdul Aziz, Kampung Haji Musa, Kampung Sireh, Kota Bharu, Kelantan, 15150, Malaysia",highway,primary
+"JLN PASIR MAS - TANAH MERAH,,TANAH MERAH,, Tanah Merah, Kelantan",ok,5.8592402,102.1681411,"Jalan Pasir Mas - Tanah Merah, Kampung Paloh, Tanah Merah, Kelantan, Malaysia",highway,primary
+"LOT 942,,KG PALOH, PINTU GENG,KOTA BHARU, Kota Bharu, Kelantan",ok,6.0986855,102.2303255,"Kampung Burger Pintu Geng, S/64 Lot 494-A, Kampung Pintu Geng, Jalan Pintu Geng, Kampung Pintu Geng, Kampung Padang Enggang, Kota Bharu, Kelantan, 15100, Malaysia",amenity,restaurant
+"3-G, JALAN BUKIT GALENA 1,,TAMAN BUKIT GALENA, SEREMBAN,, Seremban, Negeri Sembilan",ok,2.7258896,101.9102143,"Jalan Bukit Galena 1, Taman Bukit Galena, Kampung Dato Haji Mohd Said, Seremban, Negeri Sembilan, 70200, Malaysia",highway,residential
+"NO. 297 & 298, JLN TUANKU ANTAH,SEREMBAN,, Seremban, Negeri Sembilan",ok,2.709841,101.9533272,"Jalan Tuanku Antah, Rahang, Seremban, Negeri Sembilan, 70100, Malaysia",highway,trunk
+"PT 6367, JALAN BBN 1/3, BANDAR BARU NILAI,NILAI,, Seremban, Negeri Sembilan",miss,,,,,
+"GARDEN HOMES,,SEREMBAN,, Seremban, Negeri Sembilan",ok,2.6819238,101.9084777,"Garden Homes, Seremban 2, Seremban, Negeri Sembilan, 70300, Malaysia",place,neighbourhood
+"LOT 3095,KG. KUALA BESUT,, Besut, Terengganu",ok,5.8304015,102.5516948,"i-MITS, 9, Jalan Seberang Jertih Ke Sempadan Kelantan, Kampung Kuala Besut, Kuala Besut, Besut, Terengganu, 22300, Malaysia",office,government
+"PERSIARAN S2 F, GARDEN HOMES,SEREMBAN,, Seremban, Negeri Sembilan",ok,2.6857758,101.9045854,"Persiaran S2/F, Garden Homes, Seremban 2, Seremban, Negeri Sembilan, 70300, Malaysia",highway,secondary
+"NO. 43 & 45, JALAN PERSISIRAN PERLING 1,TAMAN PERLING,, Johor Bahru, Johor",ok,1.4969498,103.6826965,"Jalan Persisiran Perling 1, Perling, Iskandar Puteri, Johor Bahru, Johor, 79150, Malaysia",highway,unclassified
+"NO. 3, JALAN DATO MENTERI, KAMPUNG JELEBU TENGAH,KUALA KLAWANG,, Jelebu, Negeri Sembilan",ok,2.9401366,102.0697274,"Jalan Dato' Menteri, Taman Dato' Undang Abu Bakar, Kampung Larong Hilir, Kuala Klawang, Jelebu, Negeri Sembilan, 71600, Malaysia",highway,residential
+"NO. 1, JALAN SIERRA PERDANA 6/3,TAMAN SIERRA PERDANA,MASAI, Johor Bahru, Johor",ok,1.4783732,103.8654063,"Jalan Sierra Perdana 3/6, Sierra Perdana, Kampung Sungai Rinting, Masai, Johor Bahru, Johor, 81750, Malaysia",highway,residential
+"LOT 2269,KG PACHAKAN,, Besut, Terengganu",ok,5.8404651,102.5361085,"Kampung Pachakan, Besut, Terengganu, 22300, Malaysia",place,village
+"NO. 5, TAMAN AMPANG TINGGI,,KUALA PILAH,, Kuala Pilah, Negeri Sembilan",ok,2.7384161,102.2210024,"Taman Bukit Ara, Kampung Parit, Kuala Pilah, Negeri Sembilan, 72007, Malaysia",place,neighbourhood
+"NO. 3, JALAN SURIA 19,TAMAN SURIA,, Johor Bahru, Johor",ok,1.504681,103.7599655,"Jalan Suria 19, Taman Majidee, Kampung Dato Sulaiman Menteri, Tebrau, Johor Bahru, Johor, 80250, Malaysia",highway,unclassified
+"4970, JALAN MERBAU 11,BANDAR PUTRA,KULAI, Johor Bahru, Johor",miss,,,,,
+"NO. 1, JALAN DAYA 1,TAMAN DAYA,, Johor Bahru, Johor",ok,1.5457217,103.7617337,"Jalan Daya 1, Taman Daya, Tebrau, Johor Bahru, Johor, 81100, Malaysia",highway,secondary
+"NO. 32 - 42, JALAN PADI EMAS 4/1,BANDAR BARU UDA,, Johor Bahru, Johor",ok,1.4988448,103.710773,"Jalan Padi Emas 4/1, Taman Orkid, Tampoi, Johor Bahru, Johor, 81200, Malaysia",highway,unclassified
+"NO. 43, JALAN SAGU 15,TAMAN DAYA,, Johor Bahru, Johor",ok,1.5457759,103.7636556,"Jalan Sagu 15, Taman Daya, Tebrau, Johor Bahru, Johor, 81100, Malaysia",highway,unclassified
+"41A, JALAN PULAI 23,TAMAN PULAI UTAMA,SKUDAI, Johor Bahru, Johor",ok,1.5067043,103.655912,"Jalan Sutera Pulai 2/23, Sutera Utama Pulai, Sutera Utama, Skudai, Iskandar Puteri, Johor Bahru, Johor, 79150, Malaysia",highway,residential
+"NO. 95, JALAN SERI IMPIAN 1/1,BANDAR SERI IMPIAN,, Kluang, Johor",ok,2.0043158,103.3581428,"Jalan Seri Impian 1/1, Bandar Seri Impian, Kluang, Johor, 86000, Malaysia",highway,unclassified
+"TAMAN HARMONI,SIMPANG RENGGAM,, Kluang, Johor",ok,1.8389562,103.3043826,"Taman Harmoni, Simpang Renggam, Kluang, Johor, 86200, Malaysia",place,neighbourhood
+"NO. 2 & 3 (G), JALAN PERMATA 1,PUSAT PERDAGANGAN PEKAN NENAS,PEKAN NENAS, Pontian, Johor",ok,1.5093759,103.5097403,"Jalan Permata 4, Pekan Nanas, Pontian, Johor, 81500, Malaysia",highway,unclassified
+"5 & 7, JALAN MEWAH 1,TAMAN MEWAH,PEKAN NENAS, Pontian, Johor",ok,1.4984366,103.5182921,"Jalan Mewah 1, Pekan Nanas, Pontian, Johor, 81500, Malaysia",highway,unclassified
+"NO. 17, JALAN BISTARI 2/1,TAMAN YAYASAN,, Segamat, Johor",ok,2.544003,102.7886838,"Jalan Bistari 2/1, Taman Yayasan, Buloh Kasap, Segamat, Johor, 85010, Malaysia",highway,service
+"NO. 47 & 49, JALAN PUTRA 2/23,BANDAR PUTRA,, Segamat, Johor",ok,2.5008274,102.8539554,"Jalan Putra 2/23, Bandar IOI Segamat, Bukit Siput, Segamat, Johor, 85000, Malaysia",highway,residential
+"20G , JALAN PULASAN,TAMAN KOTA JAYA,, Kota Tinggi, Johor",ok,1.7376901,103.8898795,"Jalan Pulasan, Taman Kota Jaya, Kota Tinggi, Johor, Malaysia",highway,unclassified
+"20G, JALAN PULASAN,TAMAN KOTA JAYA,, Kota Tinggi, Johor",ok,1.7376901,103.8898795,"Jalan Pulasan, Taman Kota Jaya, Kota Tinggi, Johor, Malaysia",highway,unclassified
+"TAWAU,Tawau,, Tawau, Sabah",ok,4.2435206,117.885331,"Tawau, Tawau Division, Sabah, 91007, Malaysia",place,city
+"Tawau,Tawau,, Tawau, Sabah",ok,4.2435206,117.885331,"Tawau, Tawau Division, Sabah, 91007, Malaysia",place,city
+"BANDAR SERI ALAM,PASIR GUDANG,, Johor Bahru, Johor",ok,1.5201664,103.8937036,"MRSM Johor Bahru, Jalan Alam Sitrin 16, Citrine Residenz, Bandar Seri Alam, Pasir Gudang, Johor Bahru, Johor, 81750, Malaysia",amenity,school
+"Tawau,Tawau,, Kalabakan, Sabah",ok,4.4496408,117.9480852,"Tawau Hills Park, Tawau, Tawau Division, Sabah, Malaysia",boundary,national_park
+"APAS,Tawau,, Tawau, Sabah",ok,4.2710786,118.06862,"Apas River, Tawau, Tawau Division, Sabah, Malaysia",waterway,river
+"LOT 5-7, TAMAN FAJAR,BATU 7,, Sandakan, Sabah",ok,5.8918314,118.0532751,"Jalan Sejati Ujana 7, Taman Fajar, Batu 7 1/2, Sandakan, Sandakan District, Sandakan Division, Sabah, 90716, Malaysia",highway,service
+"KG TAKA PITAS,PITAS,, Pitas, Sabah",ok,6.7223006,117.0366875,"Kampung Taka, Pitas, Kudat Division, Sabah, Malaysia",place,hamlet
+"JALAN TAWAS BARU 1,TAMAN TASEK DAMAI,, Kinta, Perak",ok,4.6522954,101.1045781,"Jalan Tawas Baru 1, Taman Tasek Damai, Tasek, Ipoh, Kinta, Perak, 30010, Malaysia",highway,residential
+"G-21 & G-23, JALAN MUTIARA EMAS 10/19,TAMAN MOUNT AUSTIN,JOHOR BAHRU, Johor Bahru, Johor",ok,1.5539607,103.7840418,"Jalan Mutiara Emas 10/19, Taman Mount Austin, Tebrau, Johor Bahru, Johor, 81100, Malaysia",highway,unclassified
+"NO. 101 & 103,JALAN SUNGAI JAWI,TAMAN SUNGAI JAWI, SUNGAI JAWI, Seberang Perai Selatan, Pulau Pinang",ok,5.1966357,100.5016189,"Jalan Kerian Kedah, Taman Halaman Indah, Sungai Jawi, South Seberang Perai District, Seberang Perai, Penang, Malaysia",highway,secondary
+"Lot 559, Lebuh Sungai Ara 1,,Kampung Baru Sungai Ara,,Bayan Lepas, Barat Daya, Pulau Pinang",ok,5.3185194,100.2757768,"Lebuh Sungai Ara 1, Ara River New Village, Bayan Lepas, South-West, George Town, Penang, 11950, Malaysia",highway,residential
+"11A, LORONG MAHSURI 7, BAYAN BARU,BAYAN LEPAS, PULAU PINANG,, Barat Daya, Pulau Pinang",ok,5.3285122,100.2881093,"Lorong Mahsuri 7, Bayan Lepas, South-West, George Town, Penang, 11950, Malaysia",highway,residential
+"116 & 118 JALAN DATO ISMAIL HASHIM, TAMAN TUNAS MUDA,SUNGAI ARA, BAYAN LEPAS, PULAU PINANG,, Barat Daya, Pulau Pinang",ok,5.3298655,100.2764436,"Jalan Dato Ismail Hashim, Taman Tunas Muda, Bayan Lepas, South-West, George Town, Penang, 11900, Malaysia",highway,primary
+"NO. 11A & 15,LEBUH KURAU 5,TAMAN CHAI LENG, PERAI, Seberang Perai Tengah, Pulau Pinang",ok,5.3861053,100.3922013,"Lebuh Kurau 5, Chai Leng Park, Seberang Jaya, Permatang Pauh, Central Seberang Perai District, Seberang Perai, Penang, 13700, Malaysia",highway,unclassified
+"NO. 2836 & 2837,JALAN KAMPUNG BARU,TAMAN TAMPOI, BUKIT MERTAJAM, Seberang Perai Tengah, Pulau Pinang",ok,5.3506054,100.4733539,"Asa No Hikari Bakery, 2830, Jalan Kampung Baru, Taman Tampoi Baru, Alma, Bukit Mertajam, Central Seberang Perai District, Seberang Perai, Penang, 14000, Malaysia",shop,pastry
+"69 A, JALAN PEKAN DARAT,PERMATANG TOK JAYA,, Seberang Perai Utara, Pulau Pinang",ok,5.4514606,100.4020141,"Jalan Pekan Darat, Maklom, Permatang Tok Jaya, North Seberang Perai District, Seberang Perai, Penang, 13020, Malaysia",highway,secondary
+"10, JALAN SERI PENAGA,PUSAT PERNIAGAAN SERI PENAGA,, Seberang Perai Utara, Pulau Pinang",ok,5.5367193,100.3802237,"Jalan Seri Muda, Pusat Perniagaan Seri Muda, Bakar Kapur, Penaga, North Seberang Perai District, Seberang Perai, Penang, 13100, Malaysia",highway,unclassified
+"NO 1724 & 1725,JLN DATUK HAJI AHMAD BADAWI,, Seberang Perai Utara, Pulau Pinang",ok,5.5029612,100.4293267,"Mannish Family No 1, Jalan Datuk Haji Ahmad Badawi, Bertam, Kepala Batas, North Seberang Perai District, Seberang Perai, Penang, 13200, Malaysia",amenity,restaurant
+"1649-1653 JLN TELUK AIR TAWAR,TAMAN AIR TAWAR INDAH,, Seberang Perai Utara, Pulau Pinang",ok,5.4891841,100.3918152,"Jalan Permatang Tok Gelam, Taman Air Tawar Indah, Permatang Panjang, Teluk Air Tawar, Kepala Batas, North Seberang Perai District, Seberang Perai, Penang, 13050, Malaysia",highway,tertiary
+"KG LASING,RANAU,, Ranau, Sabah",ok,5.9598816,116.6774517,"Kampung Rapak, Togudon Baru, Ranau, West Coast Division, Sabah, 89307, Malaysia",place,hamlet
+"PEKAN KUNDASANG,KUNDASANG,, Ranau, Sabah",ok,5.9447339,116.6587841,"SMK Kundasang Ranau, Sabah, Jalan Kundasang-Ranau, Pekan Ranau, Kampung Kimolohing, Kibbas, Ranau, West Coast Division, Sabah, 89300, Malaysia",amenity,school
+"NO 8 JALAN 3/69,,BANDAR BARU BANGI,, Hulu Langat, Selangor",ok,2.9349143,101.7732651,"Jalan 3/69, Seksyen 3, Bandar Baru Bangi, Kajang Municipal Council, Hulu Langat, Selangor, 43600, Malaysia",highway,residential
+"PASAR PASIR PANJANG,,PASIR PANJANG,, Port Dickson, Negeri Sembilan",ok,2.4262194,101.9310547,"Pasar Awam Pasir Panjang, Jalan Kampung Teluk, Pasir Panjang, Port Dickson, Negeri Sembilan, 71250, Malaysia",amenity,marketplace
+"Pasar Kuala Klawang,KUALA KLAWANG,, Jelebu, Negeri Sembilan",ok,2.9419363,102.0708508,"Pasar Awam Kuala Klawang, Taman Jelebu 1, Kampung Larong Hilir, Kuala Klawang, Jelebu, Negeri Sembilan, 71600, Malaysia",amenity,marketplace
+"KG ARIL, PAUH LIMA,KOTA BHARU,, Kota Bharu, Kelantan",miss,,,,,
+"NO. 72, JALAN SEMBILANG,,TAMAN TENAGA,, Bandar Tun Razak, Kuala Lumpur",miss,,,,,
+"PT 734 (1-3),,KAMPUNG CHABANG EMPAT, TUMPAT,, Tumpat, Kelantan",miss,,,,,
